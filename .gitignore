@@ -1,0 +1,13 @@
+# This site publishes only the webpage itself.
+*
+!index.html
+!.gitignore
+
+# Explicit denylist
+*.pdf
+*.jpg
+*.jpeg
+*.png
+.env
+*secret*
+*token*

@@ -1,0 +1,3147 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>HKDSE 中六物理完書 60 分鐘：客觀數據診斷與溫習規劃系統</title>
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Base Styles (100% Offline Native CSS, Zero CDN)
+       ========================================================================== */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --indigo-soft: #eef2ff;
+
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+
+      --cyan: #0891b2;
+      --cyan-soft: #ecfeff;
+      --cyan-border: #a5f3fc;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* ==========================================================================
+       2. Top Header & Countdown Bar
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #4338ca 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .hero-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      color: #c7d2fe;
+    }
+
+    .countdown-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .countdown-card {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      min-width: 138px;
+      text-align: center;
+    }
+
+    .countdown-card.highlight {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(167, 243, 208, 0.5);
+    }
+
+    .countdown-label {
+      font-size: 0.75rem;
+      color: #e0e7ff;
+      display: block;
+    }
+
+    .countdown-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .countdown-date {
+      font-size: 0.72rem;
+      color: #c7d2fe;
+    }
+
+    .hero-controls {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .meta-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .meta-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+    }
+
+    .meta-field label {
+      color: #e0e7ff;
+      white-space: nowrap;
+    }
+
+    .meta-field input,
+    .meta-field select {
+      background: #ffffff;
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       3. Buttons & Badges
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      min-height: 38px;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--indigo-dark); }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+    .btn-emerald:hover { background: #047857; }
+
+    .btn-amber {
+      background: #f59e0b;
+      color: #1e293b;
+    }
+    .btn-amber:hover { background: #d97706; color: #ffffff; }
+
+    .btn-rose {
+      background: var(--rose);
+      color: #ffffff;
+    }
+    .btn-rose:hover { background: #be123c; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: var(--surface-soft); border-color: var(--indigo); color: var(--indigo); }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      min-height: 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo-dark); border: 1px solid #c7d2fe; }
+    .badge-emerald { background: var(--emerald-soft); color: #065f46; border: 1px solid var(--emerald-border); }
+    .badge-amber { background: var(--amber-soft); color: #92400e; border: 1px solid var(--amber-border); }
+    .badge-rose { background: var(--rose-soft); color: #9f1239; border: 1px solid var(--rose-border); }
+    .badge-cyan { background: var(--cyan-soft); color: #155e75; border: 1px solid var(--cyan-border); }
+    .badge-slate { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+    /* ==========================================================================
+       4. Step Navigation (60-Minute Lesson Pace)
+       ========================================================================== */
+    .step-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .step-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .step-btn:hover {
+      border-color: #a5b4fc;
+      background: #fafaff;
+    }
+
+    .step-btn.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14);
+    }
+
+    .step-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--indigo);
+      text-transform: uppercase;
+    }
+
+    .step-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .step-time {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. Panels, Cards & Alerts
+       ========================================================================== */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .muted {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .alert {
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      border-left: 4px solid;
+    }
+
+    .alert-cyan { background: var(--cyan-soft); border-color: var(--cyan); color: #164e63; }
+    .alert-indigo { background: var(--indigo-soft); border-color: var(--indigo); color: #312e81; }
+    .alert-amber { background: var(--amber-soft); border-color: var(--amber); color: #78350f; }
+    .alert-rose { background: var(--rose-soft); border-color: var(--rose); color: #881337; }
+    .alert-emerald { background: var(--emerald-soft); border-color: var(--emerald); color: #064e3b; }
+
+    /* ==========================================================================
+       6. Step 1: Roadmap & Date Settings
+       ========================================================================== */
+    .date-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .date-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .date-field input[type="date"] {
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roadmap-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-left: 4px solid var(--indigo);
+    }
+
+    .roadmap-item.sba { border-left-color: var(--cyan); background: #f0fdff; }
+    .roadmap-item.exam { border-left-color: var(--rose); background: #fff7f8; }
+    .roadmap-item.warn { border-left-color: var(--amber); background: #fffdf5; }
+    .roadmap-item.gold { border-left-color: var(--emerald); background: #f2fdf8; }
+
+    /* ==========================================================================
+       7. Step 2: Electives, Confidence & 24-Question English Quiz
+       ========================================================================== */
+    .elective-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .elective-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .elective-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      user-select: none;
+    }
+
+    .elective-check.checked {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+    }
+
+    .elective-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--indigo);
+    }
+
+    .confidence-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .confidence-toggle {
+      width: 100%;
+      background: var(--surface-soft);
+      border: none;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .confidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .conf-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+    }
+
+    .conf-stars {
+      display: flex;
+      gap: 4px;
+    }
+
+    .conf-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .conf-btn.active {
+      background: var(--indigo);
+      color: #ffffff;
+      border-color: var(--indigo);
+    }
+
+    .quiz-progress-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .q-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .q-card.correct { border-color: var(--emerald); background: #f8fffb; }
+    .q-card.wrong { border-color: var(--rose); background: #fffafb; }
+    .q-card.skipped { border-color: var(--amber); background: #fffdf5; }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-stem {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.4;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--indigo);
+      background: #f8faff;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      font-weight: 700;
+    }
+
+    .opt-btn.is-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #065f46;
+      font-weight: 700;
+    }
+
+    .opt-btn.is-wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: #9f1239;
+    }
+
+    .opt-letter {
+      font-weight: 800;
+      min-width: 20px;
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skip-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--amber);
+      background: var(--amber-soft);
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .skip-btn.selected {
+      background: var(--amber);
+      color: #ffffff;
+      border-style: solid;
+    }
+
+    .q-exp {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    /* ==========================================================================
+       8. Step 3: Analytics, Native SVG Charts & Tiered Modes
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .chart-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .chart-box h3 {
+      width: 100%;
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mode-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+    }
+
+    .mode-card:hover {
+      border-color: #a5b4fc;
+    }
+
+    .mode-card.active {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+    }
+
+    .top5-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .top5-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .strategy-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .strategy-box ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .strategy-box li {
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       9. Step 4: Editable 4-Phase Timetable
+       ========================================================================== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .phase-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .phase-tab {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .phase-tab.active {
+      background: var(--indigo);
+      color: #ffffff;
+      border-color: var(--indigo);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table.plan-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: #ffffff;
+    }
+
+    table.plan-table th,
+    table.plan-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+
+    table.plan-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    table.plan-table tr.row-done td {
+      background: #f8fafc;
+      color: var(--text-light);
+    }
+
+    table.plan-table tr.row-done .task-text {
+      text-decoration: line-through;
+    }
+
+    .edit-input,
+    .edit-select,
+    .edit-textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      background: #ffffff;
+    }
+
+    .edit-textarea {
+      min-height: 54px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       10. Custom Toast & Modal (No alert() / confirm())
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      font-size: 0.88rem;
+      font-weight: 600;
+      max-width: 360px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* ==========================================================================
+       11. Responsive & Print Styles
+       ========================================================================== */
+    @media (max-width: 820px) {
+      .step-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero {
+        padding: 16px;
+      }
+      .hero-title {
+        font-size: 1.18rem;
+      }
+      .card {
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .step-nav {
+        grid-template-columns: 1fr;
+      }
+      .countdown-card {
+        flex: 1 1 120px;
+      }
+    }
+
+    @media print {
+      body { background: #ffffff; padding-bottom: 0; }
+      .no-print { display: none !important; }
+      .panel { display: block !important; page-break-inside: avoid; }
+      #panel-2 { display: none !important; }
+      .hero { background: #1e1b4b !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ======================================================================
+         Header & Countdown
+         ====================================================================== -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-title">⚛️ HKDSE 中六物理完書 60 分鐘：客觀診斷與溫習規劃系統</div>
+          <div class="hero-sub">屯門天主教中學 2026–2027 校曆整合版｜24 題英文客觀評測・弱/中/強三級策略・可編輯時間表</div>
+        </div>
+        <div class="countdown-group">
+          <div class="countdown-card">
+            <span class="countdown-label">距離學校 Mock</span>
+            <div class="countdown-num" id="cd-mock">-- 天</div>
+            <span class="countdown-date">2027/01/21 (四)</span>
+          </div>
+          <div class="countdown-card highlight">
+            <span class="countdown-label">🎯 距離 HKDSE Physics</span>
+            <div class="countdown-num" id="cd-dse">-- 天</div>
+            <span class="countdown-date" id="cd-dse-label">2027/04/21 (三)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-controls no-print">
+        <div class="meta-inputs">
+          <div class="meta-field">
+            <label for="inp-name">姓名</label>
+            <input type="text" id="inp-name" placeholder="例如：陳大文" style="width:110px;" />
+          </div>
+          <div class="meta-field">
+            <label for="inp-class">班別</label>
+            <input type="text" id="inp-class" placeholder="6A" style="width:62px;" />
+          </div>
+          <div class="meta-field">
+            <label for="sel-target">目標等級</label>
+            <select id="sel-target">
+              <option value="3">Level 3 (穩紮根基)</option>
+              <option value="4" selected>Level 4 (穩中求進)</option>
+              <option value="5">Level 5 (衝刺優良)</option>
+              <option value="5*">Level 5* (拔尖奪星)</option>
+              <option value="5**">Level 5** (頂尖滿分)</option>
+            </select>
+          </div>
+        </div>
+        <div class="action-group">
+          <button type="button" class="btn btn-amber btn-sm" id="btn-demo">🎓 教師示範模式</button>
+          <button type="button" class="btn btn-ghost-light btn-sm" id="btn-reset">🔄 重設資料</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         Step Navigation (60-Minute Classroom Guide)
+         ====================================================================== -->
+    <nav class="step-nav no-print" aria-label="60 分鐘課堂進度">
+      <button type="button" class="step-btn active" data-step="1">
+        <span class="step-num">Step 1 · 建議 5 分鐘</span>
+        <span class="step-title">📅 校曆與 DSE 路線圖</span>
+        <span class="step-time">1/4 &amp; 1/8 SBA · 真題＋Mock 並重</span>
+      </button>
+      <button type="button" class="step-btn" data-step="2">
+        <span class="step-num">Step 2 · 建議 20 分鐘</span>
+        <span class="step-title">🧪 24 題英文客觀測驗</span>
+        <span class="step-time">Core + E2/E3/E4 · 防亂撞機制</span>
+      </button>
+      <button type="button" class="step-btn" data-step="3">
+        <span class="step-num">Step 3 · 建議 15 分鐘</span>
+        <span class="step-title">📊 強弱數據與策略</span>
+        <span class="step-time">雷達圖 · 盲點偵測 · 弱中強分流</span>
+      </button>
+      <button type="button" class="step-btn" data-step="4">
+        <span class="step-num">Step 4 · 建議 20 分鐘</span>
+        <span class="step-title">🗓️ 個人溫習時間表</span>
+        <span class="step-time">直達 4/21 · 自由編輯與匯出</span>
+      </button>
+    </nav>
+
+    <!-- ======================================================================
+         STEP 1: School Calendar & DSE Roadmap
+         ====================================================================== -->
+    <section id="panel-1" class="panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>📅 Step 1：2026–2027 校曆關鍵日與 HKDSE 衝刺路線圖</h2>
+            <p class="muted">整合屯門天主教中學校曆、中六物理循環週課節（Day 2/3/4/7）及 2027/04/21 開考日。</p>
+          </div>
+          <button type="button" class="btn btn-primary no-print" data-goto="2">前往 Step 2：開始診斷測驗 →</button>
+        </div>
+
+        <div class="date-bar no-print">
+          <div class="date-field">
+            <label for="inp-today">📌 課堂基準日：</label>
+            <input type="date" id="inp-today" value="2026-12-18" />
+          </div>
+          <div class="date-field">
+            <label for="inp-dse-date">🎯 HKDSE Physics 開考日：</label>
+            <input type="date" id="inp-dse-date" value="2027-04-21" />
+          </div>
+          <span class="muted" id="date-summary-text"></span>
+        </div>
+
+        <div class="alert alert-cyan">
+          <b>⚠️ 1 月實體堂特別提醒（2027/01/04 – 01/08）：</b>
+          <b>1/4 (一) [Day 3]</b> 及 <b>1/8 (五) [Day 7]</b> 兩節物理堂均為 <b>🔬 物理 SBA 實驗評核堂</b>！
+          因此 <b>2027/01/05 (二) [Day 4, 08:15–09:35]</b> 是學校 Mock 前<b>唯一實體溫習／答問堂</b>，請務必於聖誕假整理好錯題清單在 1/5 向老師清零！
+        </div>
+
+        <div class="alert alert-indigo">
+          <b>📝 學校 Mock 後至 DSE 實戰操卷原則（2027/02/03 – 04/21）：</b>
+          學校 Mock 完結後切忌只顧「睇筆記改錯」而停止做題！2 月至 4 月必須保持<b>「官方 HKEAA 歷屆試題 ＋ 限時模擬試卷 (Mock Papers) ＋ 錯題複盤」三軌並行</b>，定時全真計時做卷以維持答題節奏與實戰手感直至開考。
+        </div>
+
+        <h3 style="margin-bottom:10px;">🗺️ 完書至 2027/04/21 HKDSE 物理科里程碑</h3>
+        <div class="roadmap-list">
+          <div class="roadmap-item">
+            <div>
+              <span class="badge badge-indigo">2026/12/22 – 2027/01/01</span>
+              <b style="margin-left:6px;">聖誕及新年假期（11 天黃金補底期）</b>
+              <div class="muted">按 Step 2 客觀測驗結果，優先修補最弱高比重課題，並寫下疑難預備 1/5 問書。</div>
+            </div>
+            <span class="badge badge-indigo">階段一・補底</span>
+          </div>
+
+          <div class="roadmap-item sba">
+            <div>
+              <span class="badge badge-cyan">2027/01/04 (一) [Day 3]</span>
+              <b style="margin-left:6px;">🔬 物理 SBA 實驗評核堂 (09:50–11:10)</b>
+              <div class="muted">專注完成中六物理 SBA 實驗；放學後輕量整理明日 1/5 提問清單。</div>
+            </div>
+            <span class="badge badge-cyan">物理 SBA</span>
+          </div>
+
+          <div class="roadmap-item">
+            <div>
+              <span class="badge badge-indigo">2027/01/05 (二) [Day 4]</span>
+              <b style="margin-left:6px;">🏫 Mock 前最後實體溫習／答問堂 (08:15–09:35)</b>
+              <div class="muted">把握考前最後 80 分鐘面授機會，向老師即場清零聖誕假錯題與選修難點。</div>
+            </div>
+            <span class="badge badge-indigo">最後問書堂</span>
+          </div>
+
+          <div class="roadmap-item sba">
+            <div>
+              <span class="badge badge-cyan">2027/01/08 (五) [Day 7]</span>
+              <b style="margin-left:6px;">🔬 物理 SBA 實驗評核堂 (14:30–15:50)</b>
+              <div class="muted">完成 SBA 評核；隨後全校考期展開，進入 Mock 試前最後衝刺。</div>
+            </div>
+            <span class="badge badge-cyan">物理 SBA</span>
+          </div>
+
+          <div class="roadmap-item exam">
+            <div>
+              <span class="badge badge-rose">2027/01/18 – 2027/02/03</span>
+              <b style="margin-left:6px;">F.6 溫習假 (1/18–1/20) → 學校 Mock Exam (1/21–2/3)</b>
+              <div class="muted">全真檢驗溫習成果；Mock 後深入分析失分，並立即展開真題＋模擬卷限時操練。</div>
+            </div>
+            <span class="badge badge-rose">學校模擬試</span>
+          </div>
+
+          <div class="roadmap-item warn">
+            <div>
+              <span class="badge badge-amber">2027/02/04 – 2027/02/23</span>
+              <b style="margin-left:6px;">農曆新年 (2/4–2/12) → 派卷檢討 → F.6 祝福禮及 Last Day (2/23)</b>
+              <div class="muted">分析學校 Mock 失分原因，同時安排限時模擬卷與歷屆真題練習，絕不手生。</div>
+            </div>
+            <span class="badge badge-amber">階段二・檢討與操卷</span>
+          </div>
+
+          <div class="roadmap-item">
+            <div>
+              <span class="badge badge-indigo">2027/02/24 – 2027/03/31</span>
+              <b style="margin-left:6px;">3 月 Study Leave：官方 HKEAA 真題 ＋ 模擬試卷 (Mock Papers) 限時操練</b>
+              <div class="muted">按弱／中／強分流模式每週定時全真操卷（歷屆試題與優質模擬卷並重），核對 Marking Scheme。</div>
+            </div>
+            <span class="badge badge-indigo">階段三・真題＋Mock</span>
+          </div>
+
+          <div class="roadmap-item gold">
+            <div>
+              <span class="badge badge-emerald">2027/04/08 – 2027/04/21 (星期三)</span>
+              <b style="margin-left:6px;">核心科開考 (4/8–4/13) → 黃金衝刺週 → 🎯 HKDSE Physics 開考 (4/21)</b>
+              <div class="muted">限時操練 2023–2026 近屆真題與開考熱身模擬卷，配合錯題清零（兼顧 Bio 4/19 或 M1/M2 4/23 時間分配）。</div>
+            </div>
+            <span class="badge badge-emerald">最終實戰</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 2: Electives Selection + 24 English Objective Questions
+         ====================================================================== -->
+    <section id="panel-2" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>🧪 Step 2：24 題 HKDSE 英文客觀診斷測驗</h2>
+            <p class="muted">涵蓋 5 個必修單元＋你選修的 2 個 Paper 2 單元。請誠實作答；如不懂請按 <b>「Don't know / Skip (不亂撞)」</b> 以免扭曲診斷數據。</p>
+          </div>
+        </div>
+
+        <!-- Electives Selector (E2 / E3 / E4) -->
+        <div class="elective-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <b>🎯 選擇你的 Paper 2 選修單元（請選取 2 個，預設 E3 + E4）：</b>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" data-preset="E3,E4">E3 + E4 (預設)</button>
+              <button type="button" class="btn btn-outline btn-sm" data-preset="E2,E3">E2 + E3</button>
+              <button type="button" class="btn btn-outline btn-sm" data-preset="E2,E4">E2 + E4</button>
+            </div>
+          </div>
+          <div class="elective-row" id="elective-checkboxes"></div>
+        </div>
+
+        <!-- Pre-test Confidence (Collapsible Blind-Spot Detector) -->
+        <div class="confidence-box">
+          <button type="button" class="confidence-toggle" id="btn-toggle-conf">
+            <span>🔍 （選填）測前信心自評 1–5 分：用於自動揪出「以為識但其實唔識」高危盲點</span>
+            <span id="conf-arrow">▼ 展開</span>
+          </button>
+          <div id="confidence-grid" class="confidence-grid" style="display:none;"></div>
+        </div>
+
+        <!-- Sticky Progress Bar -->
+        <div class="quiz-progress-bar">
+          <div style="flex:1;min-width:220px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
+              <span id="quiz-progress-text">作答進度：0 / 24 題</span>
+              <span id="quiz-status-badge" class="badge badge-slate">未提交</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="quiz-progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-exp">👁️ 顯示/隱藏題解</button>
+            <button type="button" class="btn btn-emerald" id="btn-submit-quiz">📊 提交測驗並分析數據</button>
+          </div>
+        </div>
+
+        <!-- Quiz Questions Container -->
+        <div id="quiz-container"></div>
+
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px;">
+          <button type="button" class="btn btn-outline" data-goto="1">← 返回 Step 1</button>
+          <button type="button" class="btn btn-emerald" id="btn-submit-quiz-bottom">📊 提交並查看 Step 3 數據分析 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 3: Objective Analytics, SVG Charts, Blind Spots & 3-Tier Modes
+         ====================================================================== -->
+    <section id="panel-3" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>📊 Step 3：客觀強弱數據分析與應試策略</h2>
+            <p class="muted">完全根據 24 題英文客觀測驗結果計算，自動分流 <b>弱 / 中 / 強</b> 溫習模式並揪出概念盲點。</p>
+          </div>
+          <button type="button" class="btn btn-primary no-print" data-goto="4">前往 Step 4：生成個人時間表 →</button>
+        </div>
+
+        <div id="unsubmitted-banner" class="alert alert-amber" style="display:none;">
+          <b>⚠️ 提示：</b> 你尚未完成或提交 Step 2 的 24 題客觀診斷測驗。以下為目前作答的即時預覽；建議先完成測驗（或按頂部「🎓 教師示範模式」）以獲得最準確分析。
+        </div>
+
+        <!-- KPI Summary -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">總客觀準確率</div>
+            <div class="kpi-value" id="kpi-score">--%</div>
+            <div class="muted" id="kpi-detail">答對 0 / 24 題</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">誠實跳過（不亂撞）</div>
+            <div class="kpi-value" id="kpi-skipped">0 題</div>
+            <div class="muted">有效過濾亂撞誤差</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">高危盲點課題</div>
+            <div class="kpi-value" id="kpi-blind">0 個</div>
+            <div class="muted">信心 ≥4 但得分 &lt;60%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">系統推薦溫習模式</div>
+            <div class="kpi-value" id="kpi-mode" style="font-size:1.15rem;margin-top:6px;">--</div>
+            <div class="muted" id="kpi-mode-sub">可於下方手動切換</div>
+          </div>
+        </div>
+
+        <!-- Blind-Spot Alert -->
+        <div id="blindspot-alert" class="alert alert-rose" style="display:none;"></div>
+
+        <!-- Native Inline SVG Charts -->
+        <div class="charts-grid">
+          <div class="chart-box">
+            <h3>🕸️ 七大範疇客觀得分雷達圖 (%)</h3>
+            <div class="svg-wrap" id="svg-radar"></div>
+          </div>
+          <div class="chart-box">
+            <h3>🔥 高回報優先搶分指數 (DSE 比重 × 弱項程度)</h3>
+            <div class="svg-wrap" id="svg-bars"></div>
+          </div>
+        </div>
+
+        <!-- Top 5 Urgent Topics -->
+        <div class="card" style="background:var(--surface-soft);margin-bottom:16px;">
+          <h3>🚨 Top 5 最急需補底優先次序（按 DSE 佔分比重 × 失分率排序）</h3>
+          <div class="top5-list" id="top5-list"></div>
+        </div>
+
+        <!-- 3-Tier Differentiated Revision Mode Selector -->
+        <div style="margin-bottom:16px;">
+          <h3 style="margin-bottom:8px;">🎛️ 弱 / 中 / 強三級差異化溫習模式（系統自動推薦，亦可手動切換）</h3>
+          <div class="mode-grid" id="step3-mode-grid"></div>
+        </div>
+
+        <!-- Target Grade Strategy -->
+        <div id="strategy-box" class="strategy-box"></div>
+
+        <div class="alert alert-indigo">
+          <b>📝 Mock 後至 DSE 實戰操卷策略（2027/02/03 後適用）：</b>
+          切忌只看筆記不動筆！建議以 <b>HKEAA 官方歷屆試題（2012–2026）</b>作核心，同時於 2 至 4 月穿插 <b>優質模擬試卷（Mock Papers）</b>進行全真限時操練，訓練處理陌生情景題的能力與時間分配，再配合錯題簿複盤。
+        </div>
+
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;" class="no-print">
+          <button type="button" class="btn btn-outline" data-goto="2">← 返回檢視題解</button>
+          <button type="button" class="btn btn-primary" data-goto="4">前往 Step 4：生成及編輯時間表 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STEP 4: Editable 4-Phase Revision Timetable & Export
+         ====================================================================== -->
+    <section id="panel-4" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>🗓️ Step 4：四階段智能溫習時間表（直達 2027/04/21）</h2>
+            <p class="muted">自動整合 1/4 &amp; 1/8 物理 SBA、1/5 最後實體答問堂、官方真題與模擬卷 (Mock) 限時操練，並支援完全自由編輯。</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;" class="no-print">
+            <button type="button" class="btn btn-emerald btn-sm" id="btn-copy-report">📋 複製報告交老師</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-print">🖨️ 列印 / 匯出 PDF</button>
+          </div>
+        </div>
+
+        <!-- Print-only Student Header -->
+        <div id="print-summary" class="alert alert-indigo" style="margin-bottom:14px;"></div>
+
+        <!-- Mode Switcher & Hours Toolbar -->
+        <div class="toolbar no-print">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <span style="font-size:0.85rem;font-weight:700;">溫習模式：</span>
+            <button type="button" class="btn btn-outline btn-sm mode-quick-btn" data-mode="weak">🌱 弱底補底</button>
+            <button type="button" class="btn btn-outline btn-sm mode-quick-btn" data-mode="medium">⚖️ 中等穩升</button>
+            <button type="button" class="btn btn-outline btn-sm mode-quick-btn" data-mode="strong">🚀 尖子摘星</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <label for="sel-hours" style="font-size:0.85rem;font-weight:700;">每日物理時數：</label>
+            <select id="sel-hours" class="edit-select" style="width:auto;">
+              <option value="1.5">1.5 小時</option>
+              <option value="2">2 小時</option>
+              <option value="2.5" selected>2.5 小時</option>
+              <option value="3">3 小時</option>
+              <option value="3.5">3.5 小時</option>
+              <option value="4">4 小時</option>
+            </select>
+            <button type="button" class="btn btn-amber btn-sm" id="btn-toggle-edit">✏️ 開啟編輯模式</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-regen">🔄 根據診斷重新生成</button>
+          </div>
+        </div>
+
+        <!-- Completion Progress -->
+        <div style="margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;">
+            <span id="plan-progress-text">時間表完成進度：0 / 0 項</span>
+            <span id="edit-mode-indicator" class="badge badge-slate">檢視模式</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="plan-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <!-- Phase Filter Tabs -->
+        <div class="phase-tabs no-print" id="phase-tabs">
+          <button type="button" class="phase-tab active" data-phase="all">全部四階段</button>
+          <button type="button" class="phase-tab" data-phase="p1">階段一：Mock 前補底 (12月–1月)</button>
+          <button type="button" class="phase-tab" data-phase="p2">階段二：新年至 Last Day (2月)</button>
+          <button type="button" class="phase-tab" data-phase="p3">階段三：Study Leave 真題＋Mock (3月)</button>
+          <button type="button" class="phase-tab" data-phase="p4">階段四：核心科至 4/21 衝刺 (4月)</button>
+        </div>
+
+        <!-- Add Row Button (Visible in Edit Mode) -->
+        <div id="add-row-bar" style="display:none;margin-bottom:12px;" class="no-print">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-add-row">➕ 新增自訂溫習項目</button>
+          <span class="muted" style="margin-left:8px;">所有修改會即時自動儲存。</span>
+        </div>
+
+        <!-- Timetable Table -->
+        <div class="table-wrap">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th style="width:44px;text-align:center;">完成</th>
+                <th style="width:128px;">日期</th>
+                <th style="width:165px;">階段 / 標籤</th>
+                <th>溫習任務與操卷內容</th>
+                <th style="width:110px;">預計時數</th>
+                <th id="th-del" style="width:58px;display:none;text-align:center;" class="no-print">刪除</th>
+              </tr>
+            </thead>
+            <tbody id="plan-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Custom Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Custom Confirm Modal (No browser confirm/alert) -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title" style="margin-bottom:8px;">確認操作</h3>
+      <p id="modal-msg" class="muted"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="modal-cancel">取消</button>
+        <button type="button" class="btn btn-rose btn-sm" id="modal-confirm">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. Safe Storage Wrapper (Sandbox / Private Mode Proof)
+         ======================================================================== */
+      var STORAGE_KEY = "hkdse_phy_2027_planner_v4";
+      var memoryFallback = null;
+
+      function safeGetItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return memoryFallback;
+        }
+      }
+
+      function safeSetItem(key, value) {
+        memoryFallback = value;
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          // Silently use memoryFallback when localStorage is restricted
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* ========================================================================
+         2. Domain Definitions & 24-Question HKDSE English Question Bank
+         ======================================================================== */
+      var CORE_DOMAINS = [
+        { id: "heat", name: "Heat & Gases", zh: "熱學與氣體", weight: 10 },
+        { id: "mech", name: "Force & Motion", zh: "力學與運動", weight: 26 },
+        { id: "wave", name: "Wave Motion", zh: "波動", weight: 18 },
+        { id: "em",   name: "Electricity & Magnetism", zh: "電和磁", weight: 22 },
+        { id: "nuc",  name: "Radioactivity & Nuclear", zh: "放射與核能", weight: 4 }
+      ];
+
+      var ELECTIVE_DOMAINS = {
+        E2: { id: "E2", name: "E2 Atomic World", zh: "E2 原子世界", weight: 10 },
+        E3: { id: "E3", name: "E3 Energy & Use of Energy", zh: "E3 能源和能量使用", weight: 10 },
+        E4: { id: "E4", name: "E4 Medical Physics", zh: "E4 醫學物理學", weight: 10 }
+      };
+
+      var QUESTION_BANK = {
+        heat: [
+          {
+            id: "h1", domain: "heat",
+            stem: "An immersion heater of power 200 W heats 0.5 kg of water (c = 4200 J kg⁻¹ °C⁻¹). If 20% of the energy supplied is lost to the surroundings, what is the temperature rise of the water after 3 minutes?",
+            options: ["13.7 °C", "17.1 °C", "21.4 °C", "0.23 °C"],
+            ans: 0,
+            exp: "Useful energy = 0.8 × 200 × (3 × 60) = 28 800 J. ΔT = 28 800 / (0.5 × 4200) = 13.7 °C. Common trap: forgetting to convert 3 minutes to 180 s or ignoring the 20% heat loss."
+          },
+          {
+            id: "h2", domain: "heat",
+            stem: "During the melting of pure ice at 0 °C under normal atmospheric pressure, which of the following statements about the water molecules is CORRECT?",
+            options: [
+              "Average kinetic energy increases while molecular potential energy remains unchanged.",
+              "Average kinetic energy remains unchanged while molecular potential energy increases.",
+              "Both average kinetic energy and molecular potential energy increase.",
+              "Internal energy remains unchanged because temperature is constant."
+            ],
+            ans: 1,
+            exp: "Temperature stays at 0 °C, so average molecular KE is constant. Absorbed latent heat of fusion increases molecular PE to break intermolecular bonds, so internal energy increases."
+          },
+          {
+            id: "h3", domain: "heat",
+            stem: "A fixed mass of ideal gas is compressed isothermally so that its volume is halved. According to kinetic theory, why does the gas pressure double?",
+            options: [
+              "The root-mean-square speed of the gas molecules doubles.",
+              "The average force per collision with the container wall doubles.",
+              "The frequency of collisions per unit wall area doubles while average molecular speed stays constant.",
+              "The number of gas molecules doubles."
+            ],
+            ans: 2,
+            exp: "Isothermal means constant T, so average molecular KE and r.m.s. speed remain constant. Halving volume doubles the number density (N/V), doubling the collision frequency per unit area."
+          }
+        ],
+        mech: [
+          {
+            id: "m1", domain: "mech",
+            stem: "A block of mass 4 kg rests on a rough horizontal table (maximum friction = 10 N). A horizontal force of 6 N is applied to the block. What is the frictional force acting on the block?",
+            options: ["0 N", "4 N", "6 N", "10 N"],
+            ans: 2,
+            exp: "Since the applied force (6 N) is less than the maximum static friction (10 N), the block remains at rest. By Newton's 1st Law, static friction equals the applied force = 6 N."
+          },
+          {
+            id: "m2", domain: "mech",
+            stem: "A ball is projected horizontally from the top of a cliff at 15 m s⁻¹ (ignore air resistance). Which quantity remains CONSTANT throughout its flight?",
+            options: [
+              "Its speed",
+              "Its velocity",
+              "Its acceleration",
+              "Its kinetic energy"
+            ],
+            ans: 2,
+            exp: "In projectile motion without air resistance, the only force is gravity, so the acceleration is constant (g = 9.81 m s⁻² downwards). Speed, velocity direction, and KE all change."
+          },
+          {
+            id: "m3", domain: "mech",
+            stem: "A 2 kg trolley moving at 3 m s⁻¹ collides with and sticks to a stationary 1 kg trolley on a smooth track. How much kinetic energy is lost in the collision?",
+            options: ["0 J", "3 J", "6 J", "9 J"],
+            ans: 1,
+            exp: "By conservation of momentum: (2)(3) = (2+1)v ⇒ v = 2 m s⁻¹. Initial KE = 0.5(2)(3²) = 9 J. Final KE = 0.5(3)(2²) = 6 J. KE lost = 9 − 6 = 3 J."
+          },
+          {
+            id: "m4", domain: "mech",
+            stem: "A car travels around a flat horizontal circular track at a constant speed. Which statement about the car is CORRECT?",
+            options: [
+              "The net force on the car is zero because its speed is constant.",
+              "The car experiences an outward centrifugal force balancing friction.",
+              "The centripetal force is provided by friction directed towards the centre of the circle.",
+              "Work is continuously done by the centripetal force to keep it turning."
+            ],
+            ans: 2,
+            exp: "Direction of velocity changes continuously, so there is centripetal acceleration towards the centre provided by friction. Centripetal force is perpendicular to displacement, so it does zero work."
+          }
+        ],
+        wave: [
+          {
+            id: "w1", domain: "wave",
+            stem: "A water wave travels from a deep region into a shallow region across a straight boundary at an oblique angle. Which of the following changes occur?",
+            options: [
+              "Frequency decreases, wavelength decreases, bends towards the normal.",
+              "Frequency remains unchanged, wavelength decreases, bends towards the normal.",
+              "Frequency remains unchanged, wavelength increases, bends away from the normal.",
+              "Frequency increases, speed decreases, bends away from the normal."
+            ],
+            ans: 1,
+            exp: "Frequency depends only on the source and never changes during refraction. In shallow water, wave speed decreases, so λ = v/f decreases and the wave bends towards the normal."
+          },
+          {
+            id: "w2", domain: "wave",
+            stem: "In Young's double-slit experiment using monochromatic light, which change will INCREASE the fringe separation Δy on the screen?",
+            options: [
+              "Using light of shorter wavelength (e.g., red to violet)",
+              "Increasing the slit separation a",
+              "Increasing the slit-to-screen distance D",
+              "Decreasing the slit-to-screen distance D"
+            ],
+            ans: 2,
+            exp: "From Δy = λD / a, increasing the screen distance D (or using longer λ, or decreasing slit separation a) increases the fringe separation Δy."
+          },
+          {
+            id: "w3", domain: "wave",
+            stem: "An object is placed 15 cm in front of a convex lens of focal length 10 cm. Which description of the image formed is CORRECT?",
+            options: [
+              "Real, inverted, and magnified at 30 cm on the other side",
+              "Real, inverted, and diminished at 6 cm on the other side",
+              "Virtual, erect, and magnified at 30 cm on the same side",
+              "Real, inverted, and same size at 20 cm on the other side"
+            ],
+            ans: 0,
+            exp: "Using 1/u + 1/v = 1/f: 1/15 + 1/v = 1/10 ⇒ 1/v = 1/30 ⇒ v = +30 cm (real, inverted). Magnification m = v/u = 30/15 = 2 (magnified)."
+          },
+          {
+            id: "w4", domain: "wave",
+            stem: "Light travels from glass (n = 1.5) into air (n = 1.0). What is the critical angle for total internal reflection at the glass-air interface?",
+            options: ["33.7°", "41.8°", "48.6°", "56.3°"],
+            ans: 1,
+            exp: "sin C = n_air / n_glass = 1.0 / 1.5 = 0.6667 ⇒ C = sin⁻¹(0.6667) = 41.8°. TIR only occurs when light travels from optically denser to less dense medium."
+          }
+        ],
+        em: [
+          {
+            id: "e1", domain: "em",
+            stem: "Two identical resistors of resistance 6 Ω each are connected in parallel, and this combination is connected in series with a 3 Ω resistor across a 12 V battery (negligible internal resistance). What is the current drawn from the battery?",
+            options: ["0.8 A", "1.33 A", "2.0 A", "4.0 A"],
+            ans: 2,
+            exp: "Parallel resistance R_p = (6 × 6)/(6 + 6) = 3 Ω. Total R = 3 + 3 = 6 Ω. Current I = V / R = 12 / 6 = 2.0 A."
+          },
+          {
+            id: "e2", domain: "em",
+            stem: "An ideal step-down transformer has 1000 turns in the primary coil and 100 turns in the secondary coil. If a 220 V a.c. supply is connected to the primary and the secondary delivers 5 A to a load, what is the primary current?",
+            options: ["0.5 A", "5 A", "50 A", "0.05 A"],
+            ans: 0,
+            exp: "For an ideal transformer, V_p I_p = V_s I_s and I_p / I_s = N_s / N_p. Hence I_p = 5 × (100 / 1000) = 0.5 A."
+          },
+          {
+            id: "e3", domain: "em",
+            stem: "A north pole of a bar magnet is pushed rapidly into a solenoid connected to a galvanometer. According to Lenz's Law, the induced current in the solenoid produces a magnetic pole at the near end that:",
+            options: [
+              "is a south pole to attract the magnet.",
+              "is a north pole to oppose the approaching magnet.",
+              "alternates rapidly regardless of motion.",
+              "is zero until the magnet stops moving."
+            ],
+            ans: 1,
+            exp: "By Lenz's Law, the induced current flows in a direction that opposes the change producing it. To oppose an approaching N-pole, the near end becomes an N-pole to repel it."
+          },
+          {
+            id: "e4", domain: "em",
+            stem: "Why is electrical power transmitted over long distances at very high voltage?",
+            options: [
+              "To increase the current in the transmission cables.",
+              "To reduce the resistance of the transmission cables.",
+              "To reduce the current I for a given power, thereby greatly reducing heat loss (I²R).",
+              "Because step-up transformers create extra electrical energy."
+            ],
+            ans: 2,
+            exp: "For a fixed transmitted power P = VI, raising V reduces I. Since cable power loss is P_loss = I²R, lowering I by a factor of n cuts power loss by n²."
+          }
+        ],
+        nuc: [
+          {
+            id: "n1", domain: "nuc",
+            stem: "A radioactive isotope has a half-life of 6 hours. Starting with 800 Bq (after subtracting background radiation), what is the corrected activity after 18 hours?",
+            options: ["400 Bq", "200 Bq", "100 Bq", "50 Bq"],
+            ans: 2,
+            exp: "Number of half-lives = 18 / 6 = 3. Remaining activity = 800 × (1/2)³ = 800 / 8 = 100 Bq."
+          },
+          {
+            id: "n2", domain: "nuc",
+            stem: "When a radioactive nucleus undergoes one α-decay followed by one β⁻-decay, how do its nucleon number (A) and atomic number (Z) change?",
+            options: [
+              "A decreases by 4; Z decreases by 1",
+              "A decreases by 4; Z decreases by 2",
+              "A decreases by 4; Z decreases by 3",
+              "A decreases by 2; Z remains unchanged"
+            ],
+            ans: 0,
+            exp: "α-decay: A − 4, Z − 2. Subsequent β⁻-decay: A unchanged, Z + 1. Net change: A decreases by 4 and Z decreases by 1."
+          },
+          {
+            id: "n3", domain: "nuc",
+            stem: "In a nuclear fission reaction, the total mass of the products is slightly smaller than the total mass of the reactants. Where does this 'missing mass' go?",
+            options: [
+              "It is destroyed without producing anything.",
+              "It is converted into energy according to ΔE = Δmc².",
+              "It escapes as uncharged alpha particles.",
+              "It is absorbed as chemical potential energy."
+            ],
+            ans: 1,
+            exp: "Mass defect Δm is released as energy (mainly kinetic energy of fission fragments and neutrons, plus γ radiation) given by Einstein's relation ΔE = Δmc²."
+          }
+        ],
+        E2: [
+          {
+            id: "e2_1", domain: "E2",
+            stem: "[E2 Atomic World] In the photoelectric effect, monochromatic light of frequency above the threshold frequency strikes a metal plate. If the intensity of the light is DOUBLED while frequency stays constant, what happens?",
+            options: [
+              "Both maximum KE of photoelectrons and photoelectric current double.",
+              "Maximum KE stays unchanged, while the photoelectric current doubles.",
+              "Maximum KE doubles, while the photoelectric current stays unchanged.",
+              "The stopping potential doubles."
+            ],
+            ans: 1,
+            exp: "KE_max = hf − φ depends only on frequency f and work function φ, not intensity. Doubling intensity doubles the number of photons arriving per second, thus doubling photoelectric current."
+          },
+          {
+            id: "e2_2", domain: "E2",
+            stem: "[E2 Atomic World] An electron in a hydrogen atom transitions from energy level n = 3 (−1.51 eV) to n = 2 (−3.40 eV). What is the energy of the emitted photon?",
+            options: ["1.89 eV", "4.91 eV", "1.51 eV", "3.40 eV"],
+            ans: 0,
+            exp: "Photon energy E = E₃ − E₂ = (−1.51) − (−3.40) = +1.89 eV. Remember the negative signs in bound-state energy levels."
+          },
+          {
+            id: "e2_3", domain: "E2",
+            stem: "[E2 Atomic World] Why can a Transmission Electron Microscope (TEM) achieve a much higher resolving power than an optical microscope?",
+            options: [
+              "Electrons travel faster than the speed of light.",
+              "Accelerated electrons have a much shorter de Broglie wavelength than visible light, reducing diffraction.",
+              "Magnetic lenses have zero aberration.",
+              "Electrons do not exhibit wave properties."
+            ],
+            ans: 1,
+            exp: "By Rayleigh's criterion (θ ≈ 1.22 λ / d), a much shorter de Broglie wavelength λ = h / p significantly reduces diffraction and improves resolving power."
+          }
+        ],
+        E3: [
+          {
+            id: "e3_1", domain: "E3",
+            stem: "[E3 Energy] An air conditioner extracts 3600 W of heat from a room while consuming 1200 W of electrical power. What is its Coefficient of Performance (COP) for cooling?",
+            options: ["0.33", "2.0", "3.0", "4.0"],
+            ans: 2,
+            exp: "COP_cooling = Cooling capacity / Electrical power input = 3600 W / 1200 W = 3.0. Note COP can be greater than 1 because heat is pumped rather than created."
+          },
+          {
+            id: "e3_2", domain: "E3",
+            stem: "[E3 Energy] A point light source emits a luminous flux of 1256 lm uniformly in all directions. What is the illuminance on a small surface placed perpendicularly at a distance of 2.0 m from the source?",
+            options: ["25 lux", "50 lux", "100 lux", "314 lux"],
+            ans: 0,
+            exp: "Illuminance E = Φ / (4πr²) = 1256 / (4 × 3.14 × 2²) = 1256 / 50.24 ≈ 25 lux."
+          },
+          {
+            id: "e3_3", domain: "E3",
+            stem: "[E3 Energy] Which statement about the Overall Thermal Transfer Value (OTTV) of a building envelope is CORRECT?",
+            options: [
+              "A higher OTTV means better thermal insulation and lower air-conditioning load.",
+              "A lower OTTV indicates less average heat gain per unit area of the building envelope.",
+              "OTTV only accounts for heat conduction through solid walls and ignores solar radiation.",
+              "OTTV is measured in J kg⁻¹ K⁻¹."
+            ],
+            ans: 1,
+            exp: "OTTV (in W m⁻²) measures average rate of heat gain (both conduction and solar radiation through fenestration) per unit surface area. Lower OTTV = better energy efficiency."
+          }
+        ],
+        E4: [
+          {
+            id: "e4_1", domain: "E4",
+            stem: "[E4 Medical Physics] A short-sighted (myopic) person has a far point of 0.50 m. What is the power of the spectacle lens required to see distant objects clearly?",
+            options: ["+2.0 D", "−2.0 D", "+0.5 D", "−0.5 D"],
+            ans: 1,
+            exp: "To image an object at ∞ to the far point v = −0.50 m: 1/∞ + 1/(−0.50) = 1/f ⇒ P = 1/f = −2.0 D (diverging/concave lens)."
+          },
+          {
+            id: "e4_2", domain: "E4",
+            stem: "[E4 Medical Physics] Why is coupling gel applied between an ultrasound transducer and the patient's skin during an ultrasound scan?",
+            options: [
+              "To increase the frequency of ultrasound waves entering the body.",
+              "To eliminate the air gap so acoustic impedance mismatch is reduced and more ultrasound enters the body.",
+              "To cool down the piezoelectric crystal.",
+              "To absorb harmful X-rays."
+            ],
+            ans: 1,
+            exp: "Air has a very small acoustic impedance Z compared to skin, causing ~99.9% reflection. Coupling gel matches Z closely to tissue, allowing ultrasound to transmit into the body."
+          },
+          {
+            id: "e4_3", domain: "E4",
+            stem: "[E4 Medical Physics] A parallel X-ray beam passes through a tissue layer of thickness equal to 2 half-value thicknesses (HVT). What percentage of the incident intensity is transmitted?",
+            options: ["50%", "25%", "12.5%", "0%"],
+            ans: 1,
+            exp: "Each HVT reduces intensity by half: I / I₀ = (1/2)² = 1/4 = 25%."
+          }
+        ]
+      };
+
+      var MODES = {
+        weak: {
+          id: "weak",
+          title: "🌱 弱底補底模式（弱）",
+          range: "客觀得分 < 50%",
+          ratio: "70% By-Topic 基礎重建 ＋ 30% 官方真題基礎段 & 模擬卷",
+          summary: "先穩拿公式代入題、MC 必取題及 Paper 2 基本分，策略性果斷跳過壓軸殺手題，避免因戀戰失去基本盤。"
+        },
+        medium: {
+          id: "medium",
+          title: "⚖️ 中等穩升模式（中）",
+          range: "客觀得分 50% – 74%",
+          ratio: "40% 弱項與盲點清零 ＋ 60% 官方真題 & 模擬卷全真限時",
+          summary: "重點修補高比重弱項與高危盲點，熟背 Marking Scheme Keywords，每週真題＋模擬卷並進推上 Level 4–5。"
+        },
+        strong: {
+          id: "strong",
+          title: "🚀 尖子摘星模式（強）",
+          range: "客觀得分 ≥ 75%",
+          ratio: "20% 零盲點精修 ＋ 80% 高速限時真題、拔尖模擬卷與壓軸題",
+          summary: "訓練 MC ≤40 分鐘、精讀 HKEAA Exam Report 陷阱、操練高難度模擬卷應對陌生情景題，並於 4 月對齊 08:30 生理時鐘。"
+        }
+      };
+
+      var TARGET_STRATEGIES = {
+        "3": {
+          title: "🎯 Level 3 應試策略：穩拿基本盤、公式零失誤",
+          bullets: [
+            "Paper 1A (MC)：穩取前 20 題基礎概念及直接代入題，不懂即標記跳過，絕不在 1 題停留超過 2 分鐘。",
+            "Paper 1B (長題目)：每題必做 (a)/(b) 基本計算部分，所有計算題必須寫清「公式 → 代數 → 單位」以穩拿步驟分 (M-mark)。",
+            "Paper 2 (選修)：集中熟背兩科選修最常考定義、單位及直接代入公式，是性價比最高的搶分區。"
+          ]
+        },
+        "4": {
+          title: "🎯 Level 4 應試策略：消滅盲點、鎖定 Keywords",
+          bullets: [
+            "Paper 1A (MC)：目標 22–26 / 33，重點清零「力學圖像」、「波動折射/干涉」及「電路分析」常見陷阱。",
+            "Paper 1B (長題目)：核對官方 Marking Scheme 必寫字眼（如 net force, rate of change of momentum, acoustic impedance），避免「明知但寫唔中分」。",
+            "Paper 2 (選修)：目標每科選修穩取 65%+，藉選修高分拉高整體等級。"
+          ]
+        },
+        "5": {
+          title: "🎯 Level 5 應試策略：限時全真、跨課題穩定輸出",
+          bullets: [
+            "Paper 1A (MC)：目標 26–29 / 33，控制於 45–50 分鐘內完成，預留時間覆檢容易大意失分題。",
+            "Paper 1B (長題目)：熟練實驗誤差題、圖像斜率/面積物理意義及跨課題計算（如電磁感應＋力學）。",
+            "Paper 2 (選修)：目標 75%+，特別留意文字解釋題的因果邏輯鏈。"
+          ]
+        },
+        "5*": {
+          title: "🎯 Level 5* 應試策略：壓縮時間、精讀 Exam Report",
+          bullets: [
+            "Paper 1A (MC)：目標 29–31 / 33，訓練 40–45 分鐘內完成，消滅所有粗心與單位陷阱。",
+            "Paper 1B & Paper 2：精讀近 10 年 HKEAA 考試報告（考生常犯錯誤），透過高難度模擬卷訓練陌生情景轉化能力。",
+            "選修單元目標 80%+，確保實驗設計、誤差評估及文字解釋滴水不漏。"
+          ]
+        },
+        "5**": {
+          title: "🎯 Level 5** 應試策略：零容錯嚴謹度、攻克 15% 殺手題",
+          bullets: [
+            "Paper 1A (MC)：目標 31–33 / 33（≤40 分鐘），預留至少 15 分鐘覆檢正負號、方向及極端情況驗證。",
+            "Paper 1B & Paper 2：集中攻克歷屆答對率最低的 15% 壓軸題，文字題每個物理假設（如 ideal gas, negligible air resistance）均須交代清楚。",
+            "4 月起盡量於上午 08:30 同步開考演練真題與精選模擬卷，對齊公開試最佳大腦狀態。"
+          ]
+        }
+      };
+
+      var TAG_OPTIONS = [
+        { tag: "階段一・首號補底", badge: "badge-rose" },
+        { tag: "階段一・重點鞏固", badge: "badge-amber" },
+        { tag: "🔬 物理 SBA 堂", badge: "badge-cyan" },
+        { tag: "🏫 最後實體堂", badge: "badge-indigo" },
+        { tag: "F.6 溫習假", badge: "badge-indigo" },
+        { tag: "農曆新年・保持手感", badge: "badge-amber" },
+        { tag: "模擬卷限時實戰", badge: "badge-amber" },
+        { tag: "階段二・弱項清零", badge: "badge-rose" },
+        { tag: "🏫 派卷檢討", badge: "badge-indigo" },
+        { tag: "官方真題操練", badge: "badge-indigo" },
+        { tag: "弱項清零日", badge: "badge-rose" },
+        { tag: "近屆官方真題", badge: "badge-indigo" },
+        { tag: "黃金衝刺週", badge: "badge-emerald" },
+        { tag: "錯題簿總清零", badge: "badge-rose" },
+        { tag: "🎯 DSE 開考日", badge: "badge-emerald" },
+        { tag: "自訂溫習項目", badge: "badge-slate" }
+      ];
+
+      /* ========================================================================
+         3. Application State
+         ======================================================================== */
+      function createDefaultState() {
+        return {
+          step: 1,
+          name: "",
+          className: "",
+          targetGrade: "4",
+          todayDate: "2026-12-18",
+          dseDate: "2027-04-21",
+          electives: ["E3", "E4"],
+          confidence: { heat: 3, mech: 3, wave: 3, em: 3, nuc: 3, E2: 3, E3: 3, E4: 3 },
+          answers: {}, // { qId: 0..3 or "skip" }
+          quizSubmitted: false,
+          showExp: false,
+          manualMode: null, // null = auto, or "weak" | "medium" | "strong"
+          dailyHours: "2.5",
+          activePhase: "all",
+          editMode: false,
+          hasUserEditedPlan: false,
+          plan: [],
+          completedIds: {}
+        };
+      }
+
+      var state = createDefaultState();
+      var modalConfirmCallback = null;
+      var toastTimer = null;
+
+      function loadState() {
+        var raw = safeGetItem(STORAGE_KEY);
+        if (!raw) return;
+        try {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            var def = createDefaultState();
+            for (var k in def) {
+              if (Object.prototype.hasOwnProperty.call(parsed, k)) {
+                state[k] = parsed[k];
+              }
+            }
+            if (!Array.isArray(state.electives) || state.electives.length !== 2) {
+              state.electives = ["E3", "E4"];
+            }
+            if (!state.confidence || typeof state.confidence !== "object") {
+              state.confidence = def.confidence;
+            }
+            if (!state.answers || typeof state.answers !== "object") {
+              state.answers = {};
+            }
+            if (!Array.isArray(state.plan)) {
+              state.plan = [];
+            }
+            if (!state.completedIds || typeof state.completedIds !== "object") {
+              state.completedIds = {};
+            }
+          }
+        } catch (e) {
+          state = createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          safeSetItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore serialization errors
+        }
+      }
+
+      /* ========================================================================
+         4. UI Helpers (Toast & Modal)
+         ======================================================================== */
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2800);
+      }
+
+      function openModal(title, msg, onConfirm) {
+        var bd = document.getElementById("modal-backdrop");
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-msg").textContent = msg;
+        modalConfirmCallback = onConfirm;
+        bd.classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("modal-backdrop").classList.remove("open");
+        modalConfirmCallback = null;
+      }
+
+      /* ========================================================================
+         5. Active Domains, Questions & Objective Analytics Engine
+         ======================================================================== */
+      function getActiveDomains() {
+        var list = CORE_DOMAINS.slice();
+        state.electives.forEach(function (eid) {
+          if (ELECTIVE_DOMAINS[eid]) {
+            list.push(ELECTIVE_DOMAINS[eid]);
+          }
+        });
+        return list;
+      }
+
+      function getActiveQuestions() {
+        var qs = [];
+        getActiveDomains().forEach(function (d) {
+          var pool = QUESTION_BANK[d.id] || [];
+          pool.forEach(function (q) { qs.push(q); });
+        });
+        return qs;
+      }
+
+      function computeAnalytics() {
+        var domains = getActiveDomains();
+        var questions = getActiveQuestions();
+        var total = questions.length;
+        var answered = 0;
+        var correct = 0;
+        var skipped = 0;
+
+        var domainStats = domains.map(function (d) {
+          var dQs = QUESTION_BANK[d.id] || [];
+          var dCorrect = 0;
+          var dSkipped = 0;
+          var dAnswered = 0;
+
+          dQs.forEach(function (q) {
+            var val = state.answers[q.id];
+            if (val !== undefined && val !== null) {
+              dAnswered++;
+              answered++;
+              if (val === "skip") {
+                dSkipped++;
+                skipped++;
+              } else if (Number(val) === q.ans) {
+                dCorrect++;
+                correct++;
+              }
+            }
+          });
+
+          var pct = dQs.length > 0 ? Math.round((dCorrect / dQs.length) * 100) : 0;
+          var weakness = 100 - pct;
+          var priority = Math.round((d.weight * weakness) / 10); // Weighted priority score
+          var conf = Number(state.confidence[d.id] || 3);
+          var isBlindSpot = conf >= 4 && pct < 60 && dAnswered > 0;
+
+          return {
+            id: d.id,
+            name: d.name,
+            zh: d.zh,
+            weight: d.weight,
+            total: dQs.length,
+            answered: dAnswered,
+            correct: dCorrect,
+            skipped: dSkipped,
+            pct: pct,
+            priority: priority,
+            conf: conf,
+            isBlindSpot: isBlindSpot
+          };
+        });
+
+        var overallPct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        var recommendedMode = "medium";
+        if (overallPct < 50) recommendedMode = "weak";
+        else if (overallPct >= 75) recommendedMode = "strong";
+
+        var activeMode = state.manualMode || recommendedMode;
+        var sortedByPriority = domainStats.slice().sort(function (a, b) {
+          if (b.priority !== a.priority) return b.priority - a.priority;
+          return a.pct - b.pct;
+        });
+
+        var blindSpots = domainStats.filter(function (d) { return d.isBlindSpot; });
+
+        return {
+          total: total,
+          answered: answered,
+          correct: correct,
+          skipped: skipped,
+          overallPct: overallPct,
+          recommendedMode: recommendedMode,
+          activeMode: activeMode,
+          domainStats: domainStats,
+          sortedByPriority: sortedByPriority,
+          blindSpots: blindSpots
+        };
+      }
+
+      /* ========================================================================
+         6. Countdown & Date Helpers
+         ======================================================================== */
+      function parseDateStr(str) {
+        var parts = String(str || "").split("-");
+        if (parts.length !== 3) return new Date(2026, 11, 18);
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function dayDiff(fromStr, toStr) {
+        var a = parseDateStr(fromStr);
+        var b = parseDateStr(toStr);
+        return Math.round((b.getTime() - a.getTime()) / (1000 * 60 * 60 * 24));
+      }
+
+      function formatChineseWeekday(dateStr) {
+        var days = ["日", "一", "二", "三", "四", "五", "六"];
+        var d = parseDateStr(dateStr);
+        return dateStr.replace(/-/g, "/") + " (" + days[d.getDay()] + ")";
+      }
+
+      function updateCountdowns() {
+        var mockDays = dayDiff(state.todayDate, "2027-01-21");
+        var dseDays = dayDiff(state.todayDate, state.dseDate);
+        document.getElementById("cd-mock").textContent = (mockDays >= 0 ? mockDays : 0) + " 天";
+        document.getElementById("cd-dse").textContent = (dseDays >= 0 ? dseDays : 0) + " 天";
+        document.getElementById("cd-dse-label").textContent = formatChineseWeekday(state.dseDate);
+        document.getElementById("date-summary-text").textContent =
+          "由 " + formatChineseWeekday(state.todayDate) + " 至開考共餘 " + Math.max(0, dseDays) + " 日";
+      }
+
+      /* ========================================================================
+         7. Step Navigation & Sync Inputs
+         ======================================================================== */
+      function goToStep(stepNum) {
+        state.step = Number(stepNum);
+        saveState();
+
+        var panels = document.querySelectorAll(".panel");
+        for (var i = 0; i < panels.length; i++) {
+          panels[i].classList.toggle("active", panels[i].id === "panel-" + state.step);
+        }
+
+        var btns = document.querySelectorAll(".step-btn");
+        for (var j = 0; j < btns.length; j++) {
+          btns[j].classList.toggle("active", Number(btns[j].getAttribute("data-step")) === state.step);
+        }
+
+        if (state.step === 2) {
+          renderElectiveSelector();
+          renderConfidenceGrid();
+          renderQuiz();
+        } else if (state.step === 3) {
+          renderAnalytics();
+        } else if (state.step === 4) {
+          if (!state.plan || state.plan.length === 0) {
+            state.plan = buildTimetable();
+            saveState();
+          }
+          renderTimetable();
+        }
+
+        try {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      /* ========================================================================
+         8. Step 2 Rendering: Electives, Confidence & Quiz
+         ======================================================================== */
+      function renderElectiveSelector() {
+        var container = document.getElementById("elective-checkboxes");
+        var keys = ["E2", "E3", "E4"];
+        var html = keys.map(function (k) {
+          var d = ELECTIVE_DOMAINS[k];
+          var checked = state.electives.indexOf(k) !== -1;
+          return (
+            '<label class="elective-check ' + (checked ? "checked" : "") + '">' +
+              '<input type="checkbox" data-elective="' + k + '" ' + (checked ? "checked" : "") + ' />' +
+              '<span>' + escapeHtml(d.zh) + ' (' + escapeHtml(d.name.replace(/^E\d\s+/, "")) + ')</span>' +
+            '</label>'
+          );
+        }).join("");
+        container.innerHTML = html;
+
+        var inputs = container.querySelectorAll("input[data-elective]");
+        for (var i = 0; i < inputs.length; i++) {
+          inputs[i].addEventListener("change", function (ev) {
+            var code = ev.target.getAttribute("data-elective");
+            var idx = state.electives.indexOf(code);
+            if (ev.target.checked) {
+              if (idx === -1) {
+                if (state.electives.length >= 2) {
+                  state.electives.shift();
+                }
+                state.electives.push(code);
+              }
+            } else {
+              if (state.electives.length <= 2) {
+                ev.target.checked = true;
+                showToast("HKDSE 物理 Paper 2 必須選修 2 個單元！請先勾選另一個單元以替換。");
+                return;
+              }
+              if (idx !== -1) state.electives.splice(idx, 1);
+            }
+            state.electives.sort();
+            if (!state.hasUserEditedPlan) {
+              state.plan = buildTimetable();
+            }
+            saveState();
+            renderElectiveSelector();
+            renderConfidenceGrid();
+            renderQuiz();
+            showToast("已更新選修單元為：" + state.electives.join(" + "));
+          });
+        }
+      }
+
+      function renderConfidenceGrid() {
+        var grid = document.getElementById("confidence-grid");
+        var domains = getActiveDomains();
+        grid.innerHTML = domains.map(function (d) {
+          var cur = Number(state.confidence[d.id] || 3);
+          var btns = "";
+          for (var n = 1; n <= 5; n++) {
+            btns += '<button type="button" class="conf-btn ' + (cur === n ? "active" : "") + '" data-conf-dom="' + d.id + '" data-conf-val="' + n + '">' + n + '</button>';
+          }
+          return (
+            '<div class="conf-item">' +
+              '<span><b>' + escapeHtml(d.zh) + '</b></span>' +
+              '<div class="conf-stars">' + btns + '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        var confBtns = grid.querySelectorAll(".conf-btn");
+        for (var i = 0; i < confBtns.length; i++) {
+          confBtns[i].addEventListener("click", function (ev) {
+            var dom = ev.currentTarget.getAttribute("data-conf-dom");
+            var val = Number(ev.currentTarget.getAttribute("data-conf-val"));
+            state.confidence[dom] = val;
+            saveState();
+            renderConfidenceGrid();
+          });
+        }
+      }
+
+      function renderQuiz() {
+        var container = document.getElementById("quiz-container");
+        var questions = getActiveQuestions();
+        var domainMap = {};
+        getActiveDomains().forEach(function (d) { domainMap[d.id] = d; });
+
+        var answeredCount = 0;
+        var letters = ["A", "B", "C", "D"];
+
+        var html = questions.map(function (q, idx) {
+          var userAns = state.answers[q.id];
+          var hasAns = userAns !== undefined && userAns !== null;
+          if (hasAns) answeredCount++;
+
+          var cardCls = "q-card";
+          var statusBadge = "";
+          var reveal = state.quizSubmitted || state.showExp;
+
+          if (reveal && hasAns) {
+            if (userAns === "skip") {
+              cardCls += " skipped";
+              statusBadge = '<span class="badge badge-amber">已跳過 (不亂撞)</span>';
+            } else if (Number(userAns) === q.ans) {
+              cardCls += " correct";
+              statusBadge = '<span class="badge badge-emerald">✓ Correct</span>';
+            } else {
+              cardCls += " wrong";
+              statusBadge = '<span class="badge badge-rose">✗ Incorrect (Ans: ' + letters[q.ans] + ')</span>';
+            }
+          } else if (hasAns) {
+            statusBadge = userAns === "skip"
+              ? '<span class="badge badge-amber">已跳過</span>'
+              : '<span class="badge badge-indigo">已選 ' + letters[Number(userAns)] + '</span>';
+          }
+
+          var optsHtml = q.options.map(function (optText, optIdx) {
+            var optCls = "opt-btn";
+            var isSelected = hasAns && userAns !== "skip" && Number(userAns) === optIdx;
+            if (reveal) {
+              if (optIdx === q.ans) optCls += " is-correct";
+              else if (isSelected && optIdx !== q.ans) optCls += " is-wrong";
+            } else if (isSelected) {
+              optCls += " selected";
+            }
+            return (
+              '<button type="button" class="' + optCls + '" data-qid="' + q.id + '" data-opt="' + optIdx + '">' +
+                '<span class="opt-letter">' + letters[optIdx] + '.</span>' +
+                '<span>' + escapeHtml(optText) + '</span>' +
+              '</button>'
+            );
+          }).join("");
+
+          var domInfo = domainMap[q.domain] || { zh: q.domain };
+          var expHtml = reveal
+            ? '<div class="q-exp"><b>💡 HKDSE Explanation:</b> ' + escapeHtml(q.exp) + '</div>'
+            : "";
+
+          return (
+            '<div class="' + cardCls + '">' +
+              '<div class="q-meta">' +
+                '<div><span class="badge badge-indigo">Q' + (idx + 1) + '</span> <span class="badge badge-slate">' + escapeHtml(domInfo.zh) + '</span></div>' +
+                '<div>' + statusBadge + '</div>' +
+              '</div>' +
+              '<div class="q-stem">' + escapeHtml(q.stem) + '</div>' +
+              '<div class="q-options">' + optsHtml + '</div>' +
+              '<div class="q-footer">' +
+                '<button type="button" class="skip-btn ' + (userAns === "skip" ? "selected" : "") + '" data-qid="' + q.id + '" data-opt="skip">✋ Don\'t know / Skip (不亂撞)</button>' +
+              '</div>' +
+              expHtml +
+            '</div>'
+          );
+        }).join("");
+
+        container.innerHTML = html;
+
+        // Update Progress Bar
+        var pct = questions.length > 0 ? Math.round((answeredCount / questions.length) * 100) : 0;
+        document.getElementById("quiz-progress-text").textContent = "作答進度：" + answeredCount + " / " + questions.length + " 題 (" + pct + "%)";
+        document.getElementById("quiz-progress-fill").style.width = pct + "%";
+
+        var statusEl = document.getElementById("quiz-status-badge");
+        if (state.quizSubmitted) {
+          statusEl.className = "badge badge-emerald";
+          statusEl.textContent = "已提交分析";
+        } else if (answeredCount === questions.length) {
+          statusEl.className = "badge badge-indigo";
+          statusEl.textContent = "已完成，請按提交";
+        } else {
+          statusEl.className = "badge badge-slate";
+          statusEl.textContent = "作答中";
+        }
+
+        // Bind Option & Skip Clicks
+        var allOptBtns = container.querySelectorAll("[data-qid]");
+        for (var i = 0; i < allOptBtns.length; i++) {
+          allOptBtns[i].addEventListener("click", function (ev) {
+            var qid = ev.currentTarget.getAttribute("data-qid");
+            var val = ev.currentTarget.getAttribute("data-opt");
+            state.answers[qid] = val === "skip" ? "skip" : Number(val);
+            saveState();
+            renderQuiz();
+          });
+        }
+      }
+
+      /* ========================================================================
+         9. Step 3 Rendering: Native SVG Radar Chart, Bar Chart & Strategies
+         ======================================================================== */
+      function renderRadarSvg(domainStats) {
+        var size = 340;
+        var cx = size / 2;
+        var cy = size / 2 + 4;
+        var maxR = 110;
+        var n = domainStats.length;
+
+        function pt(idx, radius) {
+          var angle = (-Math.PI / 2) + (2 * Math.PI * idx) / n;
+          return {
+            x: cx + radius * Math.cos(angle),
+            y: cy + radius * Math.sin(angle)
+          };
+        }
+
+        var rings = [20, 40, 60, 80, 100].map(function (level) {
+          var r = (maxR * level) / 100;
+          var pts = [];
+          for (var i = 0; i < n; i++) {
+            var p = pt(i, r);
+            pts.push(p.x.toFixed(1) + "," + p.y.toFixed(1));
+          }
+          return '<polygon points="' + pts.join(" ") + '" fill="none" stroke="#cbd5e1" stroke-width="1" />';
+        }).join("");
+
+        var axes = domainStats.map(function (d, i) {
+          var p = pt(i, maxR);
+          var lp = pt(i, maxR + 28);
+          var anchor = "middle";
+          if (lp.x < cx - 18) anchor = "end";
+          else if (lp.x > cx + 18) anchor = "start";
+
+          var shortLabel = d.zh.replace("和能量使用", "").replace("與氣體", "").replace("與運動", "");
+          return (
+            '<line x1="' + cx + '" y1="' + cy + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '" stroke="#cbd5e1" stroke-width="1" />' +
+            '<text x="' + lp.x.toFixed(1) + '" y="' + (lp.y - 2).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11" font-weight="700" fill="#1e293b">' + escapeHtml(shortLabel) + '</text>' +
+            '<text x="' + lp.x.toFixed(1) + '" y="' + (lp.y + 11).toFixed(1) + '" text-anchor="' + anchor + '" font-size="10" font-weight="700" fill="#4f46e5">' + d.pct + '%</text>'
+          );
+        }).join("");
+
+        var dataPts = [];
+        var dots = domainStats.map(function (d, i) {
+          var r = (maxR * Math.max(6, d.pct)) / 100;
+          var p = pt(i, r);
+          dataPts.push(p.x.toFixed(1) + "," + p.y.toFixed(1));
+          var color = d.pct >= 75 ? "#059669" : (d.pct >= 50 ? "#d97706" : "#e11d48");
+          return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="' + color + '" stroke="#ffffff" stroke-width="1.5" />';
+        }).join("");
+
+        var svg =
+          '<svg viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="七大範疇雷達圖">' +
+            rings +
+            axes +
+            '<polygon points="' + dataPts.join(" ") + '" fill="rgba(79,70,229,0.22)" stroke="#4f46e5" stroke-width="2.5" />' +
+            dots +
+          '</svg>';
+
+        document.getElementById("svg-radar").innerHTML = svg;
+      }
+
+      function renderBarsSvg(sortedStats) {
+        var width = 420;
+        var rowH = 38;
+        var topPad = 10;
+        var height = topPad + sortedStats.length * rowH + 14;
+        var labelW = 118;
+        var barMaxW = 232;
+        var maxPrio = 260; // max possible = 26 * 100 / 10 = 260
+
+        var rows = sortedStats.map(function (d, idx) {
+          var y = topPad + idx * rowH;
+          var w = Math.max(6, Math.round((d.priority / maxPrio) * barMaxW));
+          var color = d.priority >= 100 ? "#e11d48" : (d.priority >= 50 ? "#d97706" : "#059669");
+          var shortLabel = d.zh.replace("和能量使用", "");
+
+          return (
+            '<text x="4" y="' + (y + 18) + '" font-size="11.5" font-weight="700" fill="#1e293b">' + escapeHtml(shortLabel) + '</text>' +
+            '<rect x="' + labelW + '" y="' + (y + 6) + '" width="' + barMaxW + '" height="18" rx="6" fill="#e2e8f0" />' +
+            '<rect x="' + labelW + '" y="' + (y + 6) + '" width="' + w + '" height="18" rx="6" fill="' + color + '" />' +
+            '<text x="' + (labelW + barMaxW + 8) + '" y="' + (y + 19) + '" font-size="11" font-weight="800" fill="' + color + '">' + d.priority + ' 分</text>'
+          );
+        }).join("");
+
+        var svg =
+          '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="高回報優先搶分指數">' +
+            rows +
+          '</svg>';
+
+        document.getElementById("svg-bars").innerHTML = svg;
+      }
+
+      function renderAnalytics() {
+        var data = computeAnalytics();
+
+        document.getElementById("unsubmitted-banner").style.display = state.quizSubmitted ? "none" : "block";
+        document.getElementById("kpi-score").textContent = data.overallPct + "%";
+        document.getElementById("kpi-detail").textContent = "答對 " + data.correct + " / " + data.total + " 題（已作答 " + data.answered + " 題）";
+        document.getElementById("kpi-skipped").textContent = data.skipped + " 題";
+        document.getElementById("kpi-blind").textContent = data.blindSpots.length + " 個";
+
+        var recInfo = MODES[data.recommendedMode];
+        document.getElementById("kpi-mode").textContent = recInfo.title;
+        document.getElementById("kpi-mode-sub").textContent = state.manualMode ? ("目前已手動切換為：" + MODES[data.activeMode].title) : "依客觀得分自動分流";
+
+        // Blind-Spot Alert
+        var bsEl = document.getElementById("blindspot-alert");
+        if (data.blindSpots.length > 0) {
+          bsEl.style.display = "block";
+          bsEl.innerHTML =
+            "<b>🚨 偵測到高危盲點課題（測前信心 ≥4 分，但客觀得分 &lt;60%）：</b> " +
+            data.blindSpots.map(function (b) {
+              return "<b>" + escapeHtml(b.zh) + "</b>（信心 " + b.conf + "/5，得分 " + b.pct + "%）";
+            }).join("、") +
+            "。這類課題最易在公開試失分，務必優先清零！";
+        } else {
+          bsEl.style.display = "none";
+        }
+
+        // SVG Charts
+        renderRadarSvg(data.domainStats);
+        renderBarsSvg(data.sortedByPriority);
+
+        // Top 5 Urgent Topics
+        var top5 = data.sortedByPriority.slice(0, 5);
+        document.getElementById("top5-list").innerHTML = top5.map(function (d, i) {
+          var badgeCls = d.pct < 50 ? "badge-rose" : (d.pct < 75 ? "badge-amber" : "badge-emerald");
+          var lamp = d.pct < 50 ? "🔴 急需補底" : (d.pct < 75 ? "🟡 重點鞏固" : "🟢 維持拔尖");
+          return (
+            '<div class="top5-item">' +
+              '<div>' +
+                '<span class="badge badge-indigo">#' + (i + 1) + '</span> ' +
+                '<b>' + escapeHtml(d.zh) + ' (' + escapeHtml(d.name) + ')</b> ' +
+                '<span class="muted">· DSE 佔分約 ' + d.weight + '%</span>' +
+              '</div>' +
+              '<div style="display:flex;gap:8px;align-items:center;">' +
+                '<span class="badge ' + badgeCls + '">' + lamp + ' (' + d.pct + '%)</span>' +
+                '<span class="badge badge-slate">搶分指數 ' + d.priority + '</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        // 3-Tier Mode Selector Cards
+        var modeKeys = ["weak", "medium", "strong"];
+        document.getElementById("step3-mode-grid").innerHTML = modeKeys.map(function (mk) {
+          var m = MODES[mk];
+          var isSelected = data.activeMode === mk;
+          var isRec = data.recommendedMode === mk;
+          return (
+            '<button type="button" class="mode-card ' + (isSelected ? "active" : "") + '" data-select-mode="' + mk + '">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">' +
+                '<b>' + escapeHtml(m.title) + '</b>' +
+                (isRec ? '<span class="badge badge-emerald">系統推薦</span>' : '') +
+              '</div>' +
+              '<div style="font-size:0.78rem;font-weight:700;color:var(--indigo);margin-bottom:4px;">' + escapeHtml(m.range) + ' · ' + escapeHtml(m.ratio) + '</div>' +
+              '<div class="muted" style="font-size:0.82rem;">' + escapeHtml(m.summary) + '</div>' +
+            '</button>'
+          );
+        }).join("");
+
+        var modeBtns = document.querySelectorAll("[data-select-mode]");
+        for (var i = 0; i < modeBtns.length; i++) {
+          modeBtns[i].addEventListener("click", function (ev) {
+            var chosen = ev.currentTarget.getAttribute("data-select-mode");
+            state.manualMode = chosen;
+            if (!state.hasUserEditedPlan) {
+              state.plan = buildTimetable();
+            }
+            saveState();
+            renderAnalytics();
+            showToast("已切換溫習模式為：" + MODES[chosen].title);
+          });
+        }
+
+        // Target Grade Strategy
+        var strat = TARGET_STRATEGIES[state.targetGrade] || TARGET_STRATEGIES["4"];
+        var activeModeInfo = MODES[data.activeMode];
+        document.getElementById("strategy-box").innerHTML =
+          '<h3>' + escapeHtml(strat.title) + '</h3>' +
+          '<div class="muted" style="margin-top:4px;">目前套用溫習模式：<b>' + escapeHtml(activeModeInfo.title) + '</b>（' + escapeHtml(activeModeInfo.ratio) + '）</div>' +
+          '<ul>' + strat.bullets.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join("") + '</ul>';
+      }
+
+      /* ========================================================================
+         10. Step 4: 4-Phase Differentiated Timetable Builder & Editor
+         ======================================================================== */
+      function buildTimetable() {
+        var data = computeAnalytics();
+        var top = data.sortedByPriority;
+        var w1 = top[0] ? top[0].zh : "力學與運動";
+        var w2 = top[1] ? top[1].zh : "電和磁";
+        var w3 = top[2] ? top[2].zh : "波動";
+        var w4 = top[3] ? top[3].zh : "熱學與氣體";
+        var elLabel = state.electives.map(function (eid) { return ELECTIVE_DOMAINS[eid].zh; }).join(" & ");
+        var hrs = state.dailyHours || "2.5";
+        var modeId = data.activeMode;
+
+        var list = [];
+
+        if (modeId === "weak") {
+          list = [
+            { id: "p1_1", phase: "p1", date: "2026-12-23", tag: "階段一・首號補底", badge: "badge-rose", task: "【🌱 基礎概念重建】" + w1 + "：重溫課本基本定義與核心公式，製作公式卡＋完成 15 題基礎 MC（先不做壓軸題）", dur: hrs + " 小時" },
+            { id: "p1_2", phase: "p1", date: "2026-12-27", tag: "階段一・首號補底", badge: "badge-rose", task: "【🌱 基礎概念重建】" + w2 + "：針對診斷測驗「唔識／答錯」題型重學基本步驟＋練習單位轉換 (min→s, °C→K)", dur: hrs + " 小時" },
+            { id: "p1_3", phase: "p1", date: "2026-12-30", tag: "階段一・重點鞏固", badge: "badge-amber", task: "【🌱 必取分課題】" + w3 + " & " + elLabel + "：熟背 Paper 2 直接代入公式與常見文字定義，寫下 5 條最不懂的問題預備 1/5 問老師", dur: hrs + " 小時" },
+            { id: "p1_4", phase: "p1", date: "2027-01-04", tag: "🔬 物理 SBA 堂", badge: "badge-cyan", task: "【Day 3 物理 SBA 實驗評核 (09:50–11:10)】專心完成 SBA；放學後只作輕量整理及預備明日 1/5 基礎提問清單", dur: "80m + 輕量" },
+            { id: "p1_5", phase: "p1", date: "2027-01-05", tag: "🏫 最後實體堂", badge: "badge-indigo", task: "【Day 4 Mock 前最後實體溫習／答問堂 (08:15–09:35)】重點向老師釐清 " + w1 + "、" + w2 + " 基本概念及 " + elLabel + " 必取分題型", dur: "80 分鐘" },
+            { id: "p1_6", phase: "p1", date: "2027-01-08", tag: "🔬 物理 SBA 堂", badge: "badge-cyan", task: "【Day 7 物理 SBA 實驗評核 (14:30–15:50)】完成中六物理 SBA；放學後輕量背誦核心公式卡", dur: "80m + 輕量" },
+            { id: "p1_7", phase: "p1", date: "2027-01-18", tag: "F.6 溫習假", badge: "badge-indigo", task: "【🌱 策略性試做】完成 1 份 Paper 1A (MC) ＋ Paper 1B 每題的 (a)/(b) 基礎部分，學習跳過難題不戀戰", dur: "2.5 小時" },
+            { id: "p1_8", phase: "p1", date: "2027-01-20", tag: "F.6 溫習假", badge: "badge-emerald", task: "【Mock 前夕定心】只翻閱自製公式卡與單位轉換表，確保每題計算寫出公式與單位，早睡休息", dur: "1 小時" },
+
+            { id: "p2_1", phase: "p2", date: "2027-02-06", tag: "農曆新年・保持手感", badge: "badge-amber", task: "【學校 Mock 後恢復＋輕量做題】檢視學校 Mock 漏拿的基本分，並做 15 題基礎 MC 保持做題手感", dur: "1.5 小時" },
+            { id: "p2_2", phase: "p2", date: "2027-02-11", tag: "階段二・弱項清零", badge: "badge-rose", task: "【🌱 By-Topic 基礎清零】專攻 " + w1 + " 及 " + w2 + " 官方 DSE 基礎分題，做到基本公式題 100% 穩拿", dur: hrs + " 小時" },
+            { id: "p2_3", phase: "p2", date: "2027-02-16", tag: "🏫 派卷檢討", badge: "badge-indigo", task: "【學校 Mock 派卷分析】找出「明明識做卻漏寫單位／代錯數」的失分位，向老師確認基本概念", dur: "2 小時" },
+            { id: "p2_4", phase: "p2", date: "2027-02-23", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【Last Day 後首份實戰卷】限時完成 1 份基礎程度模擬卷 (Mock Paper 1A + 1B 基礎段)，檢驗改錯成效", dur: hrs + " 小時" },
+
+            { id: "p3_1", phase: "p3", date: "2027-03-03", tag: "弱項清零日", badge: "badge-rose", task: "【🌱 By-Topic 基礎專訓】高比重核心：" + w1 + " 歷屆基礎 MC + 結構題 (a)/(b) 段清零", dur: hrs + " 小時" },
+            { id: "p3_2", phase: "p3", date: "2027-03-10", tag: "官方真題操練", badge: "badge-indigo", task: "【HKEAA 2016–2018 官方真題】限時操練 Paper 1A (目標穩取 18–22/33) ＋ " + w2 + " 基礎長題目", dur: hrs + " 小時" },
+            { id: "p3_3", phase: "p3", date: "2027-03-17", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【🌱 模擬卷 Mock Paper 實戰 #1】限時完成 1 份完整 Mock 卷（含 " + elLabel + "），練習果斷跳過難題穩拿基本盤", dur: "3 小時" },
+            { id: "p3_4", phase: "p3", date: "2027-03-24", tag: "官方真題操練", badge: "badge-indigo", task: "【HKEAA 2019–2021 官方真題】完整計時操練 Paper 1 + Paper 2 (" + elLabel + ")，核對 Marking Scheme", dur: hrs + " 小時" },
+            { id: "p3_5", phase: "p3", date: "2027-03-30", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【🌱 模擬卷 Mock Paper 實戰 #2】限時做卷並即時批改，將基礎失分題抄入「必保分錯題簿」", dur: "3 小時" },
+
+            { id: "p4_1", phase: "p4", date: "2027-04-03", tag: "近屆官方真題", badge: "badge-indigo", task: "【HKEAA 2022–2024 官方真題】限時實戰近屆試卷，確保熱學、核能及 " + elLabel + " 基本分全拿", dur: hrs + " 小時" },
+            { id: "p4_2", phase: "p4", date: "2027-04-08", tag: "近屆官方真題", badge: "badge-cyan", task: "【核心科應試期 (4/8–4/13)】專注中英數公民，空檔花 20 分鐘做 10 題 MC 維持物理手感", dur: "20 分鐘" },
+            { id: "p4_3", phase: "p4", date: "2027-04-15", tag: "黃金衝刺週", badge: "badge-emerald", task: "【HKEAA 2025–2026 官方真題實戰】全真計時完成近兩屆試題，核對常考定義、單位轉換與實驗步驟", dur: "3 小時" },
+            { id: "p4_4", phase: "p4", date: "2027-04-18", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【🌱 開考前熱身 Mock ＋ 錯題複盤】限時做 1 份 Paper 1A MC + " + elLabel + " 熱身，重溫「必保分錯題簿」", dur: "2.5 小時" },
+            { id: "p4_5", phase: "p4", date: "2027-04-20", tag: "黃金衝刺週", badge: "badge-emerald", task: "【開考前夕】快速瀏覽公式表與單位提醒，檢查准考證、身分證及兩部計數機，早睡！", dur: "1 小時" },
+            { id: "p4_6", phase: "p4", date: state.dseDate, tag: "🎯 DSE 開考日", badge: "badge-emerald", task: "【2027 HKDSE Physics 開考！】先做熟題穩拿基本分、寫清公式單位，祝你發揮最佳水準！", dur: "實戰" }
+          ];
+        } else if (modeId === "strong") {
+          list = [
+            { id: "p1_1", phase: "p1", date: "2026-12-23", tag: "階段一・首號補底", badge: "badge-rose", task: "【🚀 零盲點精修】針對唯一弱項 " + w1 + " & " + w2 + "，直攻歷屆高難度跨課題題與圖像斜率／面積陷阱", dur: hrs + " 小時" },
+            { id: "p1_2", phase: "p1", date: "2026-12-27", tag: "階段一・重點鞏固", badge: "badge-amber", task: "【🚀 摘星拔尖】操練 " + w3 + " & " + w4 + " 壓軸長題目，嚴格按 Marking Scheme 檢查推導嚴謹度", dur: hrs + " 小時" },
+            { id: "p1_3", phase: "p1", date: "2026-12-30", tag: "階段一・重點鞏固", badge: "badge-amber", task: "【🚀 Paper 2 滿分衝刺】精研 " + elLabel + " 高階文字解釋題與微細概念辨析，預備 1/5 深究提問", dur: hrs + " 小時" },
+            { id: "p1_4", phase: "p1", date: "2027-01-04", tag: "🔬 物理 SBA 堂", badge: "badge-cyan", task: "【Day 3 物理 SBA 實驗評核 (09:50–11:10)】追求實驗數據與誤差分析滿分；放學後輕量整理明日深究問題", dur: "80m + 輕量" },
+            { id: "p1_5", phase: "p1", date: "2027-01-05", tag: "🏫 最後實體堂", badge: "badge-indigo", task: "【Day 4 Mock 前最後實體溫習／答問堂 (08:15–09:35)】與老師討論壓軸難題、嚴謹物理字眼及 " + elLabel + " 盲點", dur: "80 分鐘" },
+            { id: "p1_6", phase: "p1", date: "2027-01-08", tag: "🔬 物理 SBA 堂", badge: "badge-cyan", task: "【Day 7 物理 SBA 實驗評核 (14:30–15:50)】完成中六物理 SBA；放學後輕量檢視高危陷阱清單", dur: "80m + 輕量" },
+            { id: "p1_7", phase: "p1", date: "2027-01-18", tag: "F.6 溫習假", badge: "badge-indigo", task: "【🚀 壓縮時限實戰】以較正式考試少 15 分鐘完成 Paper 1 + Paper 2，訓練高速審題與覆檢習慣", dur: "3 小時" },
+            { id: "p1_8", phase: "p1", date: "2027-01-20", tag: "F.6 溫習假", badge: "badge-emerald", task: "【Mock 前微調】翻閱個人「摘星陷阱簿」與實驗誤差常考句式，保持冷靜自信，早睡休息", dur: "1.5 小時" },
+
+            { id: "p2_1", phase: "p2", date: "2027-02-06", tag: "農曆新年・保持手感", badge: "badge-amber", task: "【學校 Mock 後實戰延續】記錄學校 Mock 扣分字眼，並限時完成 1 份高難度 MC 模擬卷維持 40 分鐘節奏", dur: "1.5 小時" },
+            { id: "p2_2", phase: "p2", date: "2027-02-11", tag: "階段二・弱項清零", badge: "badge-rose", task: "【🚀 零容錯精修】重做 " + w1 + " 與跨課題綜合難題，對照官方 Exam Report 避開 5*→5** 常見失分陷阱", dur: hrs + " 小時" },
+            { id: "p2_3", phase: "p2", date: "2027-02-16", tag: "🏫 派卷檢討", badge: "badge-indigo", task: "【學校 Mock 派卷深究】逐分剖析為何失分（解釋不夠精準／漏寫假設條件），最後把握老師評語", dur: "2 小時" },
+            { id: "p2_4", phase: "p2", date: "2027-02-23", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【🚀 拔尖模擬卷 Mock #1】全真限時完成 1 份高階 Mock Paper（名校／出版商卷），訓練應對陌生情景題", dur: "3.5 小時" },
+
+            { id: "p3_1", phase: "p3", date: "2027-03-03", tag: "官方真題操練", badge: "badge-indigo", task: "【🚀 HKEAA 2012–2015 官方真題】高速限時操練（MC ≤40 分鐘，目標 30+/33）＋精讀 Exam Report", dur: hrs + " 小時" },
+            { id: "p3_2", phase: "p3", date: "2027-03-10", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【🚀 拔尖模擬卷 Mock #2】全真計時完成 Paper 1 + Paper 2 (" + elLabel + " 目標 85%+)，嚴格自改文字邏輯", dur: "3.5 小時" },
+            { id: "p3_3", phase: "p3", date: "2027-03-17", tag: "官方真題操練", badge: "badge-indigo", task: "【🚀 HKEAA 2016–2019 官方真題】限時操練＋集中攻克答對率最低的 15% 殺手題（含 " + w1 + "、" + w2 + "）", dur: hrs + " 小時" },
+            { id: "p3_4", phase: "p3", date: "2027-03-24", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【🚀 拔尖模擬卷 Mock #3】上午 08:30 同步開考演練陌生高階題，預留 15 分鐘覆檢正負號與有效數字", dur: "3.5 小時" },
+            { id: "p3_5", phase: "p3", date: "2027-03-30", tag: "官方真題操練", badge: "badge-indigo", task: "【🚀 HKEAA 2020–2022 官方真題】全真限時演練＋對照官方 Marking Scheme 確保滿分嚴謹度", dur: "3.5 小時" },
+
+            { id: "p4_1", phase: "p4", date: "2027-04-03", tag: "近屆官方真題", badge: "badge-indigo", task: "【🚀 HKEAA 2023–2024 官方真題】全真操練近屆最新情景題與實驗誤差考法，確保零概念死角", dur: "3.5 小時" },
+            { id: "p4_2", phase: "p4", date: "2027-04-08", tag: "近屆官方真題", badge: "badge-cyan", task: "【核心科應試期 (4/8–4/13)】全力應付核心科，空檔做 10 題高難度 MC 維持物理敏銳度", dur: "25 分鐘" },
+            { id: "p4_3", phase: "p4", date: "2027-04-15", tag: "黃金衝刺週", badge: "badge-emerald", task: "【🚀 HKEAA 2025–2026 上午 08:30 實戰】對齊公開試生理時鐘＋最後精讀兩屆 Exam Report 考生失誤", dur: "3.5 小時" },
+            { id: "p4_4", phase: "p4", date: "2027-04-18", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【🚀 終極狀態維持 Mock #4】上午 08:30 限時完成 1 份精選模擬卷熱身＋複盤「摘星陷阱簿」", dur: "3 小時" },
+            { id: "p4_5", phase: "p4", date: "2027-04-20", tag: "黃金衝刺週", badge: "badge-emerald", task: "【開考前夕】快速掃視高危陷阱清單與公式表，檢查准考證、身分證及兩部計數機，早睡養神！", dur: "1 小時" },
+            { id: "p4_6", phase: "p4", date: state.dseDate, tag: "🎯 DSE 開考日", badge: "badge-emerald", task: "【2027 HKDSE Physics 開考！】保持敏銳審題與滿分嚴謹度，祝你穩摘 5* / 5**！", dur: "實戰" }
+          ];
+        } else {
+          list = [
+            { id: "p1_1", phase: "p1", date: "2026-12-23", tag: "階段一・首號補底", badge: "badge-rose", task: "【⚖️ 首號弱項修補】" + w1 + "：重溫核心概念與公式推導＋完成 By-Topic 經典題與盲點清零", dur: hrs + " 小時" },
+            { id: "p1_2", phase: "p1", date: "2026-12-27", tag: "階段一・首號補底", badge: "badge-rose", task: "【⚖️ 次號弱項修補】" + w2 + "：重做診斷測驗失分題型＋整理 Marking Scheme 標準答題字眼", dur: hrs + " 小時" },
+            { id: "p1_3", phase: "p1", date: "2026-12-30", tag: "階段一・重點鞏固", badge: "badge-amber", task: "【⚖️ 第三弱項鞏固】" + w3 + " & " + w4 + "：操練結構題與實驗題，整理 1/5 提問清單", dur: hrs + " 小時" },
+            { id: "p1_4", phase: "p1", date: "2027-01-04", tag: "🔬 物理 SBA 堂", badge: "badge-cyan", task: "【Day 3 物理 SBA 實驗評核 (09:50–11:10)】專心完成 SBA；放學後只作輕量整理及預備明日 1/5 問書清單", dur: "80m + 輕量" },
+            { id: "p1_5", phase: "p1", date: "2027-01-05", tag: "🏫 最後實體堂", badge: "badge-indigo", task: "【Day 4 Mock 前最後實體溫習／答問堂 (08:15–09:35)】清零聖誕假錯題、盲點及 " + elLabel + " 疑難", dur: "80 分鐘" },
+            { id: "p1_6", phase: "p1", date: "2027-01-08", tag: "🔬 物理 SBA 堂", badge: "badge-cyan", task: "【Day 7 物理 SBA 實驗評核 (14:30–15:50)】完成中六物理 SBA；放學後輕量檢視弱項公式表", dur: "80m + 輕量" },
+            { id: "p1_7", phase: "p1", date: "2027-01-18", tag: "F.6 溫習假", badge: "badge-indigo", task: "【Mock 前實戰】限時完成 1 份完整 Paper 1A + 1B (2.5 小時) 並核對 Marking Scheme", dur: "3 小時" },
+            { id: "p1_8", phase: "p1", date: "2027-01-20", tag: "F.6 溫習假", badge: "badge-emerald", task: "【Mock 前夕調整】翻閱公式紙與高危錯題，檢查計數機，早睡保持最佳狀態", dur: "1.5 小時" },
+
+            { id: "p2_1", phase: "p2", date: "2027-02-06", tag: "農曆新年・保持手感", badge: "badge-amber", task: "【學校 Mock 後保持手感】記錄學校 Mock 失分課題，並限時完成 1 份 Paper 1A (33 題 MC) 維持做題節奏", dur: "1.5 小時" },
+            { id: "p2_2", phase: "p2", date: "2027-02-11", tag: "階段二・弱項清零", badge: "badge-rose", task: "【針對性修補】重做 " + w1 + " 及 " + w2 + " 官方 DSE 經典長題目，整理標準答題字眼", dur: hrs + " 小時" },
+            { id: "p2_3", phase: "p2", date: "2027-02-16", tag: "🏫 派卷檢討", badge: "badge-indigo", task: "【學校 Mock 派卷分析】逐題歸納失分原因（概念錯 / 漏單位 / 欠 Keywords），最後把握老師答問", dur: "2 小時" },
+            { id: "p2_4", phase: "p2", date: "2027-02-23", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【⚖️ 模擬卷 Mock Paper 實戰 #1】限時完成 1 份完整模擬卷 (Paper 1 + 2)，檢驗 Mock 後補底成效", dur: "3.5 小時" },
+
+            { id: "p3_1", phase: "p3", date: "2027-03-03", tag: "官方真題操練", badge: "badge-indigo", task: "【HKEAA 2012–2015 官方真題】限時操練 Paper 1 + Paper 2 (" + elLabel + ")，嚴格核對 Marking Scheme", dur: hrs + " 小時" },
+            { id: "p3_2", phase: "p3", date: "2027-03-10", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【⚖️ 模擬卷 Mock Paper 實戰 #2】全真限時演練陌生情景題，把錯題分類抄入個人錯題簿", dur: "3.5 小時" },
+            { id: "p3_3", phase: "p3", date: "2027-03-17", tag: "官方真題操練", badge: "badge-indigo", task: "【HKEAA 2016–2019 官方真題】限時實戰＋集中清零 " + w1 + "、" + w2 + " 及 " + w3 + " 歷屆失分題", dur: hrs + " 小時" },
+            { id: "p3_4", phase: "p3", date: "2027-03-24", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【⚖️ 模擬卷 Mock Paper 實戰 #3】限時操練（MC 目標 45 分鐘內完成）＋熟讀常犯錯誤提醒", dur: "3.5 小時" },
+            { id: "p3_5", phase: "p3", date: "2027-03-30", tag: "官方真題操練", badge: "badge-indigo", task: "【HKEAA 2020–2022 官方真題】全真計時操練，檢視 Paper 1B Keywords 與 " + elLabel + " 穩定度", dur: "3.5 小時" },
+
+            { id: "p4_1", phase: "p4", date: "2027-04-03", tag: "近屆官方真題", badge: "badge-indigo", task: "【HKEAA 2023–2024 官方真題】全真操練近屆最新出題趨勢與 Marking Scheme 準確字眼", dur: "3.5 小時" },
+            { id: "p4_2", phase: "p4", date: "2027-04-08", tag: "近屆官方真題", badge: "badge-cyan", task: "【核心科應試期 (4/8–4/13)】專注中英數公民，物理科於空檔做 10 題 MC 維持手感", dur: "20 分鐘" },
+            { id: "p4_3", phase: "p4", date: "2027-04-15", tag: "黃金衝刺週", badge: "badge-emerald", task: "【HKEAA 2025–2026 官方真題實戰】全真計時完成近兩屆試題＋熟背必考物理定義與實驗裝置圖", dur: "3.5 小時" },
+            { id: "p4_4", phase: "p4", date: "2027-04-18", tag: "模擬卷限時實戰", badge: "badge-amber", task: "【⚖️ 開考前熱身 Mock #4 ＋ 錯題清零】限時完成 1 份精選模擬卷熱身，重溫個人錯題簿與 " + elLabel + " Keywords", dur: "3 小時" },
+            { id: "p4_5", phase: "p4", date: "2027-04-20", tag: "黃金衝刺週", badge: "badge-emerald", task: "【開考前夕】快速瀏覽公式表、單位轉換提醒，檢查准考證、身分證及兩部計數機，早睡！", dur: "1 小時" },
+            { id: "p4_6", phase: "p4", date: state.dseDate, tag: "🎯 DSE 開考日", badge: "badge-emerald", task: "【2027 HKDSE Physics 開考！】冷靜審題、寫清公式與單位、善用檢查時間，祝你勇奪佳績！", dur: "實戰" }
+          ];
+        }
+
+        return list;
+      }
+
+      function getBadgeForTag(tagName) {
+        for (var i = 0; i < TAG_OPTIONS.length; i++) {
+          if (TAG_OPTIONS[i].tag === tagName) return TAG_OPTIONS[i].badge;
+        }
+        return "badge-slate";
+      }
+
+      function renderTimetable() {
+        var data = computeAnalytics();
+        var activeModeInfo = MODES[data.activeMode];
+        var elLabel = state.electives.map(function (eid) { return ELECTIVE_DOMAINS[eid].zh; }).join(" + ");
+
+        // Update Summary Banner
+        document.getElementById("print-summary").innerHTML =
+          "<b>👤 學生：</b>" + escapeHtml(state.name || "未填寫") +
+          " (" + escapeHtml(state.className || "中六") + ") ｜ " +
+          "<b>🎯 目標：</b>Level " + escapeHtml(state.targetGrade) + " ｜ " +
+          "<b>選修：</b>" + escapeHtml(elLabel) + " ｜ " +
+          "<b>目前模式：</b>" + escapeHtml(activeModeInfo.title) + "（客觀得分 " + data.overallPct + "%）";
+
+        // Highlight Mode Quick Buttons
+        var mqBtns = document.querySelectorAll(".mode-quick-btn");
+        for (var i = 0; i < mqBtns.length; i++) {
+          var m = mqBtns[i].getAttribute("data-mode");
+          if (m === data.activeMode) {
+            mqBtns[i].className = "btn btn-primary btn-sm mode-quick-btn";
+          } else {
+            mqBtns[i].className = "btn btn-outline btn-sm mode-quick-btn";
+          }
+        }
+
+        // Edit Mode UI
+        var editBtn = document.getElementById("btn-toggle-edit");
+        var editInd = document.getElementById("edit-mode-indicator");
+        var addBar = document.getElementById("add-row-bar");
+        var thDel = document.getElementById("th-del");
+
+        if (state.editMode) {
+          editBtn.textContent = "✅ 完成編輯";
+          editBtn.className = "btn btn-emerald btn-sm";
+          editInd.textContent = "✏️ 自由編輯模式（可直接修改每格）";
+          editInd.className = "badge badge-amber";
+          addBar.style.display = "block";
+          thDel.style.display = "table-cell";
+        } else {
+          editBtn.textContent = "✏️ 開啟編輯模式";
+          editBtn.className = "btn btn-amber btn-sm";
+          editInd.textContent = "檢視模式";
+          editInd.className = "badge badge-slate";
+          addBar.style.display = "none";
+          thDel.style.display = "none";
+        }
+
+        // Phase Tabs active class
+        var pTabs = document.querySelectorAll(".phase-tab");
+        for (var t = 0; t < pTabs.length; t++) {
+          pTabs[t].classList.toggle("active", pTabs[t].getAttribute("data-phase") === state.activePhase);
+        }
+
+        // Progress calculation across all rows
+        var totalRows = state.plan.length;
+        var doneRows = 0;
+        state.plan.forEach(function (item) {
+          if (state.completedIds[item.id]) doneRows++;
+        });
+        var pct = totalRows > 0 ? Math.round((doneRows / totalRows) * 100) : 0;
+        document.getElementById("plan-progress-text").textContent = "時間表完成進度：" + doneRows + " / " + totalRows + " 項 (" + pct + "%)";
+        document.getElementById("plan-progress-fill").style.width = pct + "%";
+
+        // Filter Visible Rows
+        var visible = state.plan.filter(function (item) {
+          return state.activePhase === "all" || item.phase === state.activePhase;
+        });
+
+        var tbody = document.getElementById("plan-tbody");
+        if (visible.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">此階段暫無項目，請開啟編輯模式新增項目或按「根據診斷重新生成」。</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = visible.map(function (item) {
+          var isDone = Boolean(state.completedIds[item.id]);
+          var rowCls = isDone ? "row-done" : "";
+
+          if (state.editMode) {
+            var tagSelectHtml = TAG_OPTIONS.map(function (opt) {
+              return '<option value="' + escapeHtml(opt.tag) + '" ' + (opt.tag === item.tag ? "selected" : "") + '>' + escapeHtml(opt.tag) + '</option>';
+            }).join("");
+
+            return (
+              '<tr class="' + rowCls + '" data-row-id="' + escapeHtml(item.id) + '">' +
+                '<td style="text-align:center;"><input type="checkbox" class="plan-done-cb" data-id="' + escapeHtml(item.id) + '" ' + (isDone ? "checked" : "") + ' style="width:18px;height:18px;accent-color:var(--emerald);" /></td>' +
+                '<td><input type="date" class="edit-input edit-date" data-id="' + escapeHtml(item.id) + '" value="' + escapeHtml(item.date) + '" /></td>' +
+                '<td><select class="edit-select edit-tag" data-id="' + escapeHtml(item.id) + '">' + tagSelectHtml + '</select></td>' +
+                '<td><textarea class="edit-textarea edit-task" data-id="' + escapeHtml(item.id) + '">' + escapeHtml(item.task) + '</textarea></td>' +
+                '<td><input type="text" class="edit-input edit-dur" data-id="' + escapeHtml(item.id) + '" value="' + escapeHtml(item.dur) + '" /></td>' +
+                '<td style="text-align:center;" class="no-print"><button type="button" class="btn btn-rose btn-sm btn-del-row" data-id="' + escapeHtml(item.id) + '" title="刪除此項">🗑️</button></td>' +
+              '</tr>'
+            );
+          }
+
+          return (
+            '<tr class="' + rowCls + '">' +
+              '<td style="text-align:center;"><input type="checkbox" class="plan-done-cb" data-id="' + escapeHtml(item.id) + '" ' + (isDone ? "checked" : "") + ' style="width:18px;height:18px;accent-color:var(--emerald);cursor:pointer;" /></td>' +
+              '<td><b>' + escapeHtml(item.date) + '</b></td>' +
+              '<td><span class="badge ' + escapeHtml(item.badge || "badge-slate") + '">' + escapeHtml(item.tag) + '</span></td>' +
+              '<td class="task-text">' + escapeHtml(item.task) + '</td>' +
+              '<td><span class="badge badge-slate">' + escapeHtml(item.dur) + '</span></td>' +
+            '</tr>'
+          );
+        }).join("");
+
+        // Bind Done Checkboxes
+        var cbs = tbody.querySelectorAll(".plan-done-cb");
+        for (var c = 0; c < cbs.length; c++) {
+          cbs[c].addEventListener("change", function (ev) {
+            var id = ev.target.getAttribute("data-id");
+            state.completedIds[id] = ev.target.checked;
+            saveState();
+            renderTimetable();
+          });
+        }
+
+        // Bind Edit Controls
+        if (state.editMode) {
+          bindEditField(tbody, ".edit-date", "date");
+          bindEditField(tbody, ".edit-task", "task");
+          bindEditField(tbody, ".edit-dur", "dur");
+
+          var tagSelects = tbody.querySelectorAll(".edit-tag");
+          for (var s = 0; s < tagSelects.length; s++) {
+            tagSelects[s].addEventListener("change", function (ev) {
+              var id = ev.target.getAttribute("data-id");
+              var item = findPlanItem(id);
+              if (item) {
+                item.tag = ev.target.value;
+                item.badge = getBadgeForTag(item.tag);
+                state.hasUserEditedPlan = true;
+                saveState();
+              }
+            });
+          }
+
+          var delBtns = tbody.querySelectorAll(".btn-del-row");
+          for (var d = 0; d < delBtns.length; d++) {
+            delBtns[d].addEventListener("click", function (ev) {
+              var id = ev.currentTarget.getAttribute("data-id");
+              state.plan = state.plan.filter(function (row) { return row.id !== id; });
+              delete state.completedIds[id];
+              state.hasUserEditedPlan = true;
+              saveState();
+              renderTimetable();
+              showToast("已刪除該溫習項目");
+            });
+          }
+        }
+      }
+
+      function findPlanItem(id) {
+        for (var i = 0; i < state.plan.length; i++) {
+          if (state.plan[i].id === id) return state.plan[i];
+        }
+        return null;
+      }
+
+      function bindEditField(root, selector, prop) {
+        var els = root.querySelectorAll(selector);
+        for (var i = 0; i < els.length; i++) {
+          els[i].addEventListener("input", function (ev) {
+            var id = ev.target.getAttribute("data-id");
+            var item = findPlanItem(id);
+            if (item) {
+              item[prop] = ev.target.value;
+              state.hasUserEditedPlan = true;
+              saveState();
+            }
+          });
+        }
+      }
+
+      /* ========================================================================
+         11. Copy Teacher Report (iFrame-Safe execCommand Copy)
+         ======================================================================== */
+      function copyTeacherReport() {
+        var data = computeAnalytics();
+        var elLabel = state.electives.map(function (eid) { return ELECTIVE_DOMAINS[eid].zh; }).join(" + ");
+        var activeModeInfo = MODES[data.activeMode];
+
+        var lines = [];
+        lines.push("【2027 HKDSE 中六物理完書診斷及溫習規劃報告】");
+        lines.push("學生：" + (state.name || "未填寫") + " (" + (state.className || "中六") + ")");
+        lines.push("目標等級：Level " + state.targetGrade + " ｜ 選修單元：" + elLabel);
+        lines.push("客觀診斷成績：" + data.correct + " / " + data.total + " 題 (" + data.overallPct + "%)，誠實跳過：" + data.skipped + " 題");
+        lines.push("套用溫習模式：" + activeModeInfo.title + "（" + activeModeInfo.ratio + "）");
+        lines.push("");
+        lines.push("【七大範疇客觀得分】");
+        data.domainStats.forEach(function (d) {
+          lines.push("- " + d.zh + "：" + d.pct + "% (" + d.correct + "/" + d.total + ")｜測前信心：" + d.conf + "/5" + (d.isBlindSpot ? " [⚠️高危盲點]" : ""));
+        });
+        lines.push("");
+        lines.push("【Top 3 最急需補底課題】");
+        data.sortedByPriority.slice(0, 3).forEach(function (d, i) {
+          lines.push((i + 1) + ". " + d.zh + "（得分 " + d.pct + "%，搶分指數 " + d.priority + "）");
+        });
+        lines.push("");
+        lines.push("【關鍵提醒】1/4 (Day 3) & 1/8 (Day 7) 為物理 SBA 堂，請於 1/5 (Day 4) 最後實體堂問書；學校 Mock (2/3) 後保持官方 HKEAA 真題＋模擬卷 (Mock Papers) 限時操練與錯題複盤，維持手感至 " + state.dseDate + " 開考。");
+
+        var text = lines.join("\n");
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+
+        if (ok) {
+          showToast("✅ 已複製文字報告到剪貼簿，可直接貼上交給老師！");
+        } else {
+          showToast("⚠️ 無法自動複製，請使用「列印 / 匯出 PDF」功能儲存。");
+        }
+      }
+
+      /* ========================================================================
+         12. Teacher Demo Mode
+         ======================================================================== */
+      function activateDemoMode() {
+        state.name = "陳示範 (Demo)";
+        state.className = "6A";
+        state.targetGrade = "5";
+        state.electives = ["E3", "E4"];
+        state.confidence = { heat: 4, mech: 4, wave: 3, em: 4, nuc: 4, E2: 3, E3: 4, E4: 3 };
+        // Realistic medium-level sample with a blind spot in Electricity & Magnetism
+        state.answers = {
+          h1: 0, h2: 1, h3: 2,          // Heat: 3/3 (100%)
+          m1: 2, m2: 2, m3: 0, m4: 2,   // Mech: 3/4 (75%)
+          w1: 1, w2: 2, w3: 2, w4: 1,   // Wave: 3/4 (75%)
+          e1: 1, e2: 0, e3: 0, e4: "skip", // EM: 1/4 (25%) -> High-Risk Blind Spot!
+          n1: 2, n2: 0, n3: 1,          // Nuc: 3/3 (100%)
+          e3_1: 2, e3_2: 1, e3_3: 1,    // E3: 2/3 (67%)
+          e4_1: 0, e4_2: 1, e4_3: "skip" // E4: 1/3 (33%)
+        };
+        state.quizSubmitted = true;
+        state.showExp = true;
+        state.manualMode = null;
+        state.hasUserEditedPlan = false;
+        state.completedIds = {};
+        state.plan = buildTimetable();
+
+        saveState();
+        syncHeaderInputs();
+        goToStep(3);
+        showToast("🎓 已載入教師示範數據（總分 67%，偵測到電和磁高危盲點）");
+      }
+
+      /* ========================================================================
+         13. Initialization & Event Listeners
+         ======================================================================== */
+      function syncHeaderInputs() {
+        document.getElementById("inp-name").value = state.name || "";
+        document.getElementById("inp-class").value = state.className || "";
+        document.getElementById("sel-target").value = state.targetGrade || "4";
+        document.getElementById("inp-today").value = state.todayDate || "2026-12-18";
+        document.getElementById("inp-dse-date").value = state.dseDate || "2027-04-21";
+        document.getElementById("sel-hours").value = state.dailyHours || "2.5";
+        updateCountdowns();
+      }
+
+      function initApp() {
+        loadState();
+        syncHeaderInputs();
+
+        // Header Inputs
+        document.getElementById("inp-name").addEventListener("input", function (ev) {
+          state.name = ev.target.value;
+          saveState();
+        });
+        document.getElementById("inp-class").addEventListener("input", function (ev) {
+          state.className = ev.target.value;
+          saveState();
+        });
+        document.getElementById("sel-target").addEventListener("change", function (ev) {
+          state.targetGrade = ev.target.value;
+          saveState();
+          if (state.step === 3) renderAnalytics();
+          if (state.step === 4) renderTimetable();
+        });
+
+        // Date Inputs
+        document.getElementById("inp-today").addEventListener("change", function (ev) {
+          if (ev.target.value) {
+            state.todayDate = ev.target.value;
+            saveState();
+            updateCountdowns();
+          }
+        });
+        document.getElementById("inp-dse-date").addEventListener("change", function (ev) {
+          if (ev.target.value) {
+            state.dseDate = ev.target.value;
+            if (!state.hasUserEditedPlan) {
+              state.plan = buildTimetable();
+            }
+            saveState();
+            updateCountdowns();
+            if (state.step === 4) renderTimetable();
+          }
+        });
+
+        // Step Navigation
+        var stepBtns = document.querySelectorAll(".step-btn");
+        for (var i = 0; i < stepBtns.length; i++) {
+          stepBtns[i].addEventListener("click", function (ev) {
+            goToStep(ev.currentTarget.getAttribute("data-step"));
+          });
+        }
+
+        var gotoBtns = document.querySelectorAll("[data-goto]");
+        for (var g = 0; g < gotoBtns.length; g++) {
+          gotoBtns[g].addEventListener("click", function (ev) {
+            goToStep(ev.currentTarget.getAttribute("data-goto"));
+          });
+        }
+
+        // Elective Presets
+        var presetBtns = document.querySelectorAll("[data-preset]");
+        for (var p = 0; p < presetBtns.length; p++) {
+          presetBtns[p].addEventListener("click", function (ev) {
+            var arr = ev.currentTarget.getAttribute("data-preset").split(",");
+            state.electives = arr;
+            if (!state.hasUserEditedPlan) {
+              state.plan = buildTimetable();
+            }
+            saveState();
+            renderElectiveSelector();
+            renderConfidenceGrid();
+            renderQuiz();
+            showToast("已切換選修組合：" + arr.join(" + "));
+          });
+        }
+
+        // Confidence Accordion
+        document.getElementById("btn-toggle-conf").addEventListener("click", function () {
+          var grid = document.getElementById("confidence-grid");
+          var arrow = document.getElementById("conf-arrow");
+          var isHidden = grid.style.display === "none";
+          grid.style.display = isHidden ? "grid" : "none";
+          arrow.textContent = isHidden ? "▲ 收起" : "▼ 展開";
+        });
+
+        // Toggle Explanations
+        document.getElementById("btn-toggle-exp").addEventListener("click", function () {
+          state.showExp = !state.showExp;
+          saveState();
+          renderQuiz();
+        });
+
+        // Submit Quiz Buttons
+        function handleQuizSubmit() {
+          state.quizSubmitted = true;
+          state.showExp = true;
+          if (!state.hasUserEditedPlan) {
+            state.plan = buildTimetable();
+          }
+          saveState();
+          showToast("✅ 診斷完成！已為你生成強弱分析與專屬溫習策略。");
+          goToStep(3);
+        }
+        document.getElementById("btn-submit-quiz").addEventListener("click", handleQuizSubmit);
+        document.getElementById("btn-submit-quiz-bottom").addEventListener("click", handleQuizSubmit);
+
+        // Step 4 Mode Quick Buttons
+        var mqBtns = document.querySelectorAll(".mode-quick-btn");
+        for (var m = 0; m < mqBtns.length; m++) {
+          mqBtns[m].addEventListener("click", function (ev) {
+            var targetMode = ev.currentTarget.getAttribute("data-mode");
+            function applyMode() {
+              state.manualMode = targetMode;
+              state.hasUserEditedPlan = false;
+              state.plan = buildTimetable();
+              saveState();
+              renderTimetable();
+              showToast("已套用：" + MODES[targetMode].title);
+            }
+            if (state.hasUserEditedPlan) {
+              openModal(
+                "切換溫習模式確認",
+                "你曾手動編輯過時間表。切換為「" + MODES[targetMode].title + "」將會重新生成時間表內容，確定繼續嗎？",
+                applyMode
+              );
+            } else {
+              applyMode();
+            }
+          });
+        }
+
+        // Daily Study Hours
+        document.getElementById("sel-hours").addEventListener("change", function (ev) {
+          state.dailyHours = ev.target.value;
+          if (!state.hasUserEditedPlan) {
+            state.plan = buildTimetable();
+          }
+          saveState();
+          renderTimetable();
+          showToast("已更新每日物理溫習時數為 " + state.dailyHours + " 小時");
+        });
+
+        // Edit Mode Toggle
+        document.getElementById("btn-toggle-edit").addEventListener("click", function () {
+          state.editMode = !state.editMode;
+          saveState();
+          renderTimetable();
+          if (state.editMode) {
+            showToast("✏️ 已開啟編輯模式：可直接修改每行日期、標籤、內容與時數");
+          } else {
+            showToast("✅ 已儲存所有修改並返回檢視模式");
+          }
+        });
+
+        // Add Custom Row
+        document.getElementById("btn-add-row").addEventListener("click", function () {
+          var targetPhase = state.activePhase === "all" ? "p3" : state.activePhase;
+          var defaultDate = targetPhase === "p1" ? "2027-01-10" : (targetPhase === "p2" ? "2027-02-18" : (targetPhase === "p3" ? "2027-03-20" : "2027-04-16"));
+          state.plan.push({
+            id: "custom_" + Date.now(),
+            phase: targetPhase,
+            date: defaultDate,
+            tag: "自訂溫習項目",
+            badge: "badge-slate",
+            task: "【自訂任務】請輸入要操練的課題、Past Paper 年份或 Mock 卷名稱",
+            dur: state.dailyHours + " 小時"
+          });
+          state.hasUserEditedPlan = true;
+          saveState();
+          renderTimetable();
+          showToast("➕ 已新增一項自訂溫習項目");
+        });
+
+        // Regenerate Plan
+        document.getElementById("btn-regen").addEventListener("click", function () {
+          function doRegen() {
+            state.hasUserEditedPlan = false;
+            state.plan = buildTimetable();
+            saveState();
+            renderTimetable();
+            showToast("🔄 已根據最新診斷數據重新生成四階段時間表");
+          }
+          if (state.hasUserEditedPlan) {
+            openModal(
+              "重新生成時間表確認",
+              "此操作會覆蓋你手動編輯的時間表項目，並根據最新客觀診斷結果重新排程。確定繼續嗎？",
+              doRegen
+            );
+          } else {
+            doRegen();
+          }
+        });
+
+        // Phase Tabs
+        var pTabs = document.querySelectorAll(".phase-tab");
+        for (var pt = 0; pt < pTabs.length; pt++) {
+          pTabs[pt].addEventListener("click", function (ev) {
+            state.activePhase = ev.currentTarget.getAttribute("data-phase");
+            saveState();
+            renderTimetable();
+          });
+        }
+
+        // Export & Demo & Reset
+        document.getElementById("btn-copy-report").addEventListener("click", copyTeacherReport);
+        document.getElementById("btn-print").addEventListener("click", function () {
+          window.print();
+        });
+        document.getElementById("btn-demo").addEventListener("click", activateDemoMode);
+        document.getElementById("btn-reset").addEventListener("click", function () {
+          openModal(
+            "重設全部資料",
+            "確定要清除所有作答紀錄、盲點設定與時間表修改，回復初始狀態嗎？",
+            function () {
+              state = createDefaultState();
+              saveState();
+              syncHeaderInputs();
+              goToStep(1);
+              showToast("🔄 已重設全部資料");
+            }
+          );
+        });
+
+        // Modal Buttons
+        document.getElementById("modal-cancel").addEventListener("click", closeModal);
+        document.getElementById("modal-confirm").addEventListener("click", function () {
+          var fn = modalConfirmCallback;
+          closeModal();
+          if (typeof fn === "function") fn();
+        });
+        document.getElementById("modal-backdrop").addEventListener("click", function (ev) {
+          if (ev.target === ev.currentTarget) closeModal();
+        });
+
+        // Initial Render
+        goToStep(state.step || 1);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
